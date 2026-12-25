@@ -15,41 +15,18 @@ const AUTEURS: Record<string, {
   foto: string
   fotoAlt: string
 }> = {
-  'olivier-kremer': {
-    naam: 'Olivier Kremer',
-    voornaam: 'Olivier',
-    titel: 'Performance Specialist',
-    ervaring: '8 jaar rijervaring',
-    specialisatie: 'Snelheid, aerodynamica, technische uitrusting',
+  'olav-van-der-wal': {
+    naam: 'Olav van der Wal',
+    voornaam: 'Olav',
+    titel: 'Eigenaar van Fietsvoeter',
+    ervaring: 'Eigenaar en tester',
+    specialisatie: 'Fietsen en fietsuitrusting',
     bio: [
-      'Olivier rijdt al acht jaar op de fiets, en in die tijd heeft hij weinig overgeslagen. Van klimstages in de Spaanse bergen tot singletrack in de Veluwse bossen — hij rijdt het allemaal.',
-      'Wat hem drijft is niet zozeer het record of de ranking, maar het zoeken naar de juiste balans: materiaal dat werkt, niet alleen op papier maar ook als je na vier uur rijden nog twee klimmers voor de boeg hebt.',
-      'Zijn achtergrond in performance-gericht rijden maakt hem de aangewezen persoon voor reviews van racefietsen, componenten en technische uitrusting. Hij weet wat hij zoekt en laat zich niet snel imponeren door marketingverhalen.',
+      'Olav van der Wal is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.',
     ],
-    fietsen: [
-      '🚴 Racefiets: Specialized Tarmac SL8 — Shimano Ultegra Di2',
-      '🚵 Mountainbike: Scott Scale RC — SRAM X0 Eagle Transmission',
-    ],
-    foto: '/images/auteurs/olivier-kremer-wielrenner.jpg',
-    fotoAlt: 'Olivier Kremer op de racefiets in de bergen — performance specialist Fietsvoeter.nl',
-  },
-  'senne-de-jong': {
-    naam: 'Senne de Jong',
-    voornaam: 'Senne',
-    titel: 'Allround Specialist',
-    ervaring: '5 jaar rijervaring',
-    specialisatie: 'Comfort, duurritten, veelzijdig gebruik',
-    bio: [
-      'Senne heeft vijf jaar geleden de fiets ontdekt en sindsdien is er geen weg terug. Hij wisselt moeiteloos tussen zijn racefiets en zijn mountainbike, en dat is ook terug te zien in hoe hij naar materiaal kijkt.',
-      'Voor hem moet een fiets of accessoire gewoon werken — bij een lange duurrit over Nederlands asfalt, maar ook als hij een technische afdaling op de Posbank neerzet.',
-      'Zijn focus ligt op rijgemak en veelzijdigheid. Hij test producten vanuit het perspectief van de rijder die wil genieten van de rit, niet van degene die elke gram wegweegt.',
-    ],
-    fietsen: [
-      '🚴 Racefiets: Trek Domane SLR — Shimano 105 Di2',
-      '🚵 Mountainbike: Orbea Oiz M-Pro — Shimano XT M8100',
-    ],
-    foto: '/images/auteurs/senne-de-jong-wielrenner.jpg',
-    fotoAlt: 'Senne de Jong met zijn gravel fiets in open landschap — allround specialist Fietsvoeter.nl',
+    fietsen: [],
+    foto: '/images/auteurs/olav-van-der-wal.webp',
+    fotoAlt: 'Olav van der Wal op de racefiets op een bergweg',
   },
 }
 
@@ -61,7 +38,7 @@ export async function generateMetadata(
   if (!auteur) return {}
   return {
     title: `${auteur.naam} — ${auteur.titel} | ${SITE_NAME}`,
-    description: `${auteur.naam} test fietsmateriaal voor Fietsvoeter.nl. ${auteur.specialisatie}.`,
+    description: `${auteur.naam} is eigenaar van Fietsvoeter.nl en test fietsen en fietsuitrusting.`,
     alternates: { canonical: `https://www.fietsvoeter.nl/auteur/${slug}/` },
   }
 }
@@ -104,6 +81,9 @@ export default async function AuteurPage(
           {auteur.bio.map((alinea, i) => (
             <p key={i} className="text-gray-700 mb-3 leading-relaxed">{alinea}</p>
           ))}
+          <p className="mb-1">
+            <a href="https://www.strava.com/athletes/120294424" target="_blank" rel="noopener noreferrer me" className="text-red-600 font-medium hover:underline">Bekijk Olav op Strava</a>
+          </p>
           <div className="mt-4 space-y-1">
             {auteur.fietsen.map((fiets, i) => (
               <p key={i} className="text-sm text-gray-500">{fiets}</p>

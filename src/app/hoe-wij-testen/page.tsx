@@ -23,9 +23,7 @@ export default function HoeWijTestenPage() {
           <h2 className="text-xl font-bold text-gray-900 mb-3">Eigen rijervaring</h2>
           <p className="text-gray-700">
             Producten die we zelf rijden krijgen altijd een hogere betrouwbaarheidsscore in onze
-            reviews. Olivier en Senne rijden het hele jaar door — op de weg, op gravel en op de
-            mountainbike — en verwerken hun ervaringen direct in de beoordelingen. Je ziet in
-            elk artikel vermeld wie het heeft getest en in welke omstandigheden.
+            reviews. Olav van der Wal is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.
           </p>
         </section>
 
@@ -77,10 +75,8 @@ export default function HoeWijTestenPage() {
         <p className="text-gray-600 text-sm">
           Vragen over onze aanpak?{' '}
           <Link href="/contact/" className="text-red-600 hover:underline">Neem contact op</Link>
-          {' '}of bekijk de profielen van{' '}
-          <Link href="/auteur/olivier-kremer/" className="text-red-600 hover:underline">Olivier</Link>
-          {' '}en{' '}
-          <Link href="/auteur/senne-de-jong/" className="text-red-600 hover:underline">Senne</Link>.
+          {' '}of bekijk het profiel van{' '}
+          <Link href="/auteur/olav-van-der-wal/" className="text-red-600 hover:underline">Olav van der Wal</Link>.
         </p>
       </div>
     </div>
