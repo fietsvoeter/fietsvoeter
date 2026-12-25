@@ -25,14 +25,13 @@ export function schemaBreadcrumb(items: { name: string; url: string }[]) {
 }
 
 const AUTHORS: Record<string, string> = {
-  'olivier-kremer': 'Olivier Kremer',
-  'senne-de-jong': 'Senne de Jong',
+  'olav-van-der-wal': 'Olav van der Wal',
 }
 
 function schemaAuthor(post: Post) {
   const name = AUTHORS[post.author]
   return name
-    ? { '@type': 'Person', name, url: `${SITE_URL}/auteur/${post.author}/` }
+    ? { '@type': 'Person', name, url: `${SITE_URL}/auteur/${post.author}/`, sameAs: ['https://www.strava.com/athletes/120294424'] }
     : { '@type': 'Organization', name: SITE_NAME, url: SITE_URL }
 }
 

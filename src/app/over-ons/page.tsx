@@ -6,7 +6,7 @@ import { SITE_NAME } from '@/lib/mdx'
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.fietsvoeter.nl/over-ons/' },
   title: `Over Ons — ${SITE_NAME}`,
-  description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olivier Kremer en Senne de Jong — de twee testers achter onze onafhankelijke fietsreviews.',
+  description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav van der Wal, eigenaar en tester.',
 }
 
 export default function OverOnsPage() {
@@ -21,77 +21,42 @@ export default function OverOnsPage() {
       </p>
 
       <p className="text-gray-700 mb-8">
-        Achter Fietsvoeter.nl zitten twee rijders die elke review beoordelen vanuit eigen
-        perspectief en rijervaring. Geen gesponsorde content, geen mooie praatjes voor merken
+        Achter Fietsvoeter.nl zit Olav van der Wal, die de reviews schrijft vanuit zijn eigen rijervaring. Geen gesponsorde content, geen mooie praatjes voor merken
         die advertentiebudget hebben. Wel eerlijke meningen, vergelijkingen op basis van
         technische data en praktijkervaring, en duidelijke aanbevelingen die je daadwerkelijk
         iets opleveren.
       </p>
 
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Onze testers</h2>
+      <h2 className="text-2xl font-bold text-gray-900 mb-6">Wie test er?</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-
-        {/* Olivier */}
+      <div className="max-w-xl mb-10">
         <div className="bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
           <div className="aspect-[4/3] relative overflow-hidden">
             <Image
-              src="/images/auteurs/olivier-kremer-wielrenner.jpg"
-              alt="Olivier Kremer op de racefiets — performance specialist Fietsvoeter.nl"
+              src="/images/auteurs/olav-van-der-wal-breed.webp"
+              alt="Olav van der Wal op de racefiets op een bergweg"
               fill
-              className="object-cover object-top"
+              className="object-cover"
               priority
             />
           </div>
           <div className="p-5">
-            <h3 className="text-xl font-bold text-gray-900 mb-1">Olivier Kremer</h3>
-            <p className="text-red-600 text-sm font-medium mb-3">Performance specialist · 8 jaar rijervaring</p>
+            <h3 className="text-xl font-bold text-gray-900 mb-1">Olav van der Wal</h3>
+            <p className="text-red-600 text-sm font-medium mb-3">Eigenaar van Fietsvoeter</p>
             <p className="text-gray-600 text-sm mb-4">
-              Olivier rijdt al acht jaar, van klimstages in de Spaanse bergen tot singletrack op
-              de Veluwe. Zijn focus ligt op snelheid, wattages en technische uitrusting. Hij is
-              moeilijk te imponeren door marketingverhalen.
+              Olav van der Wal is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.
             </p>
-            <div className="text-xs text-gray-500 mb-1">🚴 Specialized Tarmac SL8 · Shimano Ultegra Di2</div>
-            <div className="text-xs text-gray-500 mb-4">🚵 Scott Scale RC · SRAM X0 Eagle</div>
+            <p className="text-sm mb-4">
+              <a href="https://www.strava.com/athletes/120294424" target="_blank" rel="noopener noreferrer me" className="text-red-600 hover:underline">Bekijk Olav op Strava</a>
+            </p>
             <Link
-              href="/auteur/olivier-kremer/"
+              href="/auteur/olav-van-der-wal/"
               className="inline-block bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
             >
               Bekijk profiel & artikelen →
             </Link>
           </div>
         </div>
-
-        {/* Senne */}
-        <div className="bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
-          <div className="aspect-[4/3] relative overflow-hidden">
-            <Image
-              src="/images/auteurs/senne-de-jong-wielrenner.jpg"
-              alt="Senne de Jong met gravel fiets — allround specialist Fietsvoeter.nl"
-              fill
-              className="object-cover object-center"
-              priority
-            />
-          </div>
-          <div className="p-5">
-            <h3 className="text-xl font-bold text-gray-900 mb-1">Senne de Jong</h3>
-            <p className="text-red-600 text-sm font-medium mb-3">Allround specialist · 5 jaar rijervaring</p>
-            <p className="text-gray-600 text-sm mb-4">
-              Senne wisselt moeiteloos tussen racefiets en mountainbike. Voor hem moet een fiets
-              gewoon werken — bij een lange duurrit én op een technische afdaling op de Posbank.
-              Hij test vanuit het perspectief van de rijder die wil genieten, niet optimaliseren.
-            </p>
-            <div className="text-xs text-gray-500 mb-1">🚴 Trek Domane SLR · Shimano 105 Di2</div>
-            <div className="text-xs text-gray-500 mb-4">🚵 Orbea Oiz M-Pro · Shimano XT M8100</div>
-            <Link
-              href="/auteur/senne-de-jong/"
-              className="inline-block bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
-            >
-              Bekijk profiel & artikelen →
-            </Link>
-          </div>
-        </div>
-
       </div>
 
       <div className="border-t border-gray-200 pt-8">
