@@ -47,7 +47,7 @@ export const CATEGORIES: Record<Category, CategoryData> = {
     metaDesc: 'Gravel fietsen in Nederland: routes per regio, aankoopadvies en technische gidsen. Van Veluwe tot Zeeland, van beginner tot gevorderd.',
     intro: 'Gravel fietsen is de snelst groeiende fietsdiscipline in Nederland. De combinatie van asfaltwegen, dijkpaden en onverharde boswegen maakt Nederland uitstekend gravel-land. In deze categorie vind je routeoverzichten per regio, aankoopadvies voor je gravel fiets en technische gidsen over banden, onderhoud en bikepacking. Nieuw in gravel? Begin bij de aankoopgids.',
     footer: 'Gravel fietsen in Nederland betekent veel wisselen tussen ondergronden: asfalt, zandpad en grasland. Een 40mm tubeless band op 1.5 bar is voor de meeste Nederlandse routes de beste allround keuze. De artikelen in deze categorie helpen je die keuzes te maken op basis van jouw routes en rijstijl.',
-    pillars: ['beste-gravel-fiets', 'gravel-fiets-kopen-gids', 'gravel-voor-beginners'],
+    pillars: ['beste-gravel-fiets', 'gravel-voor-beginners'],
   },
   'e-bike': {
     label: 'E-bike',
@@ -74,7 +74,7 @@ export const CATEGORIES: Record<Category, CategoryData> = {
     metaDesc: 'Fietskleding kopen: onafhankelijke tests van helmen, broeken, schoenen en regenpakken. Voor wielrennen, MTB en gravel in Nederland.',
     intro: 'Goede fietskleding maakt het verschil tussen een prettige rit en een vervelende. Een helm die comfortabel zit, een broek met het juiste zitblok en schoenen met goede krachtoverbrenging zijn investeringen die direct invloed hebben op je rijplezier. In deze categorie vind je eerlijke tests voor alle fietskleding, van helm tot schoenen, voor wielrennen, MTB en gravel.',
     footer: 'Fietskleding is persoonlijk — pasvorm en comfort zijn subjectief. De tests in deze categorie zijn uitgevoerd op echte ritten in Nederlandse weersomstandigheden. Gebruik de reviews als richtlijn maar houd rekening met je eigen lichaamsbouw en rijstijl bij de uiteindelijke keuze.',
-    pillars: ['beste-fietshelm', 'beste-fietsbroek-heren', 'beste-wielrenschoenen'],
+    pillars: ['beste-fietshelm', 'beste-fietsbroek-heren', 'beste-fietsschoenen-heren'],
   },
   voeding: {
     label: 'Voeding',
