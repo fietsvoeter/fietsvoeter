@@ -15,6 +15,10 @@ export default function HomePage() {
   const posts = getAllPosts()
   const recent = posts.slice(0, 6)
   const featured = posts[0]
+  const rated = posts.filter(p => p.rating)
+  const avgRating = rated.length
+    ? (rated.reduce((sum, p) => sum + Number(p.rating), 0) / rated.length).toFixed(1).replace('.', ',')
+    : '-'
   return (
     <>
       <section className="bg-gray-50 border-b border-gray-200 py-16 px-4">
@@ -47,7 +51,7 @@ export default function HomePage() {
         </div>
       </section>
       <div className="grid grid-cols-2 md:grid-cols-4 border-b border-gray-200">
-        {[{num:'200+',label:'Productreviews'},{num:'7',label:'Categorieën'},{num:'4.8',label:'Gemiddeld oordeel'},{num:YEAR.toString(),label:'Bijgewerkt'}].map(({num,label})=>(
+        {[{num:String(posts.length),label:'Artikelen'},{num:'7',label:'Categorieën'},{num:avgRating,label:'Gemiddeld cijfer (uit 10)'},{num:YEAR.toString(),label:'Bijgewerkt'}].map(({num,label})=>(
           <div key={label} className="py-5 text-center border-r border-gray-200 last:border-r-0">
             <span className="font-display font-black text-3xl text-brand-red block">{num}</span>
             <span className="text-xs uppercase tracking-wide text-gray-400 mt-1 block">{label}</span>
