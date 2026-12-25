@@ -140,24 +140,6 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Sidebar → op mobiel ONDER het artikel */}
           <aside className="mt-10 lg:mt-0 space-y-5">
-            <div className="bg-gray-50 border border-gray-200 rounded p-4">
-              <h4 className="font-display font-bold text-base mt-0 mb-2">Wekelijkse tips</h4>
-              <p className="text-xs text-gray-500 mb-3">Reviews en deals direct in je inbox.</p>
-              <input
-                type="email"
-                placeholder="jouw@email.nl"
-                aria-label="E-mailadres"
-                className="w-full border border-gray-200 rounded px-3 py-2 text-sm mb-2 focus:outline-none focus:border-brand-red"
-                style={{ minHeight: '44px' }}
-              />
-              <button
-                className="w-full bg-brand-red text-white font-semibold text-sm py-2 rounded hover:opacity-90 transition-opacity"
-                style={{ minHeight: '44px' }}
-              >
-                Gratis aanmelden
-              </button>
-            </div>
-
             {related.length > 0 && (
               <div className="border border-gray-200 rounded p-4">
                 <h4 className="font-display font-bold text-base mt-0 mb-3">Meer {cat.label}</h4>

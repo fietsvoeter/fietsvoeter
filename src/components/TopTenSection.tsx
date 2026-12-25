@@ -12,7 +12,7 @@ const topItems: TopItem[] = [
   {
     rank: 1,
     slug: 'wielrennen-voor-beginners',
-    title: 'Wielrennen voor beginners 2026',
+    title: 'Wielrennen voor beginners 2027',
     category: 'Wielrennen'
   },
   {
