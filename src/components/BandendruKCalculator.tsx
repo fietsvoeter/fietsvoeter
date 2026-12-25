@@ -94,10 +94,10 @@ export function BandendruKCalculator() {
 
             {/* Rijdergewicht */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="rijdergewicht" className="block text-sm font-semibold text-gray-700 mb-2">
                 Rijdergewicht: <span className="text-red-600 font-bold">{gewicht} kg</span>
               </label>
-              <input
+              <input id="rijdergewicht"
                 type="range" min={50} max={120} step={1}
                 value={gewicht}
                 onChange={e => { setGewicht(+e.target.value); setBerekend(true) }}
@@ -110,10 +110,10 @@ export function BandendruKCalculator() {
 
             {/* Fietsgewicht */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="fietsgewicht" className="block text-sm font-semibold text-gray-700 mb-2">
                 Fietsgewicht: <span className="text-red-600 font-bold">{fietsGewicht} kg</span>
               </label>
-              <input
+              <input id="fietsgewicht"
                 type="range" min={6} max={15} step={0.5}
                 value={fietsGewicht}
                 onChange={e => { setFietsGewicht(+e.target.value); setBerekend(true) }}

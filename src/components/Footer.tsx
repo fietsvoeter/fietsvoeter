@@ -1,3 +1,4 @@
+import { CookieInstellingen } from '@/components/CookieConsent'
 import Link from 'next/link'
 import { CATEGORIES, YEAR, SITE_NAME } from '@/lib/categories'
 
@@ -47,6 +48,7 @@ export function Footer() {
                             <li><Link href="/hoe-wij-testen/" className="text-sm text-gray-500 hover:text-white no-underline transition-colors">Hoe wij testen</Link></li>
               <li><Link href="/privacybeleid/" className="text-sm text-gray-500 hover:text-white no-underline transition-colors">Privacybeleid</Link></li>
               <li><Link href="/affiliate-disclosure/" className="text-sm text-gray-500 hover:text-white no-underline transition-colors">Affiliate disclosure</Link></li>
+              <li><CookieInstellingen /></li>
             </ul>
           </div>
         </div>

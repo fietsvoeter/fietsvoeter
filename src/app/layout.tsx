@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import CookieConsent from '@/components/CookieConsent'
 import { Barlow, Barlow_Condensed } from 'next/font/google'
 import '../styles/globals.css'
 import { Header } from '@/components/Header'
@@ -106,13 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="bg-white text-gray-800 antialiased">
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="ga4-init" strategy="lazyOnload">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
-        </Script>
+        <CookieConsent gaId={GA_ID} />
         <Header />
         <main>{children}</main>
         <Footer />
