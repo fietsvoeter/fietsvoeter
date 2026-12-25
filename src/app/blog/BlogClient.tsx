@@ -81,7 +81,7 @@ export default function BlogClient({ posts }: { posts: any[] }) {
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900 mb-1">
-          Alle fietsreviews &amp; koopgidsen 2026
+          Alle fietsreviews &amp; koopgidsen 2027
         </h1>
         <p className="text-gray-500 text-sm">
           {posts.length} artikelen — onafhankelijk getest op eigen ritten.

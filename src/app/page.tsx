@@ -7,7 +7,7 @@ import { TopTenSection } from '@/components/TopTenSection'
 
 export const metadata: Metadata = {
   title: `${SITE_NAME} Biedt Eerlijke Fietsreviews & Koopgidsen ${YEAR}`,
-  description: `De eerlijkste fietsreviews van Nederland. Onafhankelijk getest in ${YEAR}. Wielrennen, MTB, gravel en e-bike.`,
+  description: `De eerlijkste fietsreviews van Nederland. Onafhankelijk getest. Wielrennen, MTB, gravel en e-bike.`,
   alternates: { canonical: SITE_URL },
 }
 
@@ -29,7 +29,7 @@ export default function HomePage() {
               De eerlijkste<br/>fietsreviews<br/>van <em className="not-italic text-brand-red">Nederland</em>
             </h1>
             <p className="text-gray-500 text-lg leading-relaxed mb-6 max-w-md">
-              Onafhankelijk getest op eigen ritten in {YEAR}. Eerlijk advies voor elk budget, inclusief actuele bol.com prijzen.
+              Onafhankelijk getest op eigen ritten. Eerlijk advies voor elk budget, inclusief actuele bol.com prijzen.
             </p>
             <div className="flex gap-3 flex-wrap">
               <Link href="/blog/" className="bg-brand-red text-white font-semibold px-6 py-3 rounded no-underline hover:opacity-90 text-sm">Alle reviews</Link>

@@ -37,7 +37,7 @@ export function BolBtn({
 export function Disclaimer() {
   return (
     <div className="disclaimer">
-      <strong>✓ Transparantie:</strong> Wij testen producten onafhankelijk in {YEAR}.
+      <strong>✓ Transparantie:</strong> Wij testen producten onafhankelijk.
       Via bol.com-links ontvangen wij commissie — zonder extra kosten voor jou.{' '}
       <Link href="/affiliate-disclosure/" className="text-brand-red">Meer info</Link>.
     </div>
