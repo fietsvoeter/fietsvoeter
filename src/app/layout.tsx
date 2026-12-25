@@ -63,10 +63,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [`${SITE_URL}/images/og-default.png`],
   },
-  alternates: {
-    canonical: SITE_URL,
-    languages: { 'nl-NL': SITE_URL },
-  },
   icons: {
     icon: [
       { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
@@ -86,15 +82,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link
-        rel="preload"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
-        as="style"
-      />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
-        rel="stylesheet"
-      />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://partner.bol.com" />
@@ -108,8 +95,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="content-language" content="nl-NL" />
         <meta name="DC.language" content="nl" />
 
-        {/* Snippet controle - Google mag snippets genereren maar niet uit nosnippet elementen */}
-        <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
         <script
           type="application/ld+json"

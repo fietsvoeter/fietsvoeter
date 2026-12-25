@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_NAME } from '@/lib/mdx'
-export const metadata: Metadata = { title: `Contact — ${SITE_NAME}` }
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.fietsvoeter.nl/contact/' }, title: `Contact — ${SITE_NAME}` }
 export default function ContactPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">

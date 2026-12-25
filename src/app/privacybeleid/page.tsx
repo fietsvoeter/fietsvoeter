@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_NAME } from '@/lib/mdx'
-export const metadata: Metadata = { title: `Privacybeleid — ${SITE_NAME}` }
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.fietsvoeter.nl/privacybeleid/' }, title: `Privacybeleid — ${SITE_NAME}` }
 export default function PrivacybeleidPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">

@@ -62,6 +62,7 @@ export async function generateMetadata(
   return {
     title: `${auteur.naam} — ${auteur.titel} | ${SITE_NAME}`,
     description: `${auteur.naam} test fietsmateriaal voor Fietsvoeter.nl. ${auteur.specialisatie}.`,
+    alternates: { canonical: `https://www.fietsvoeter.nl/auteur/${slug}/` },
   }
 }
 

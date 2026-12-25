@@ -3,7 +3,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import { compileMDX } from 'next-mdx-remote/rsc'
 import { getPostBySlug, getAllSlugs, getRelatedPosts, CATEGORIES, SITE_URL } from '@/lib/mdx'
-import { schemaArticle, schemaReview, schemaBreadcrumb, buildOpenGraph } from '@/lib/seo'
+import { schemaArticle, schemaBreadcrumb, buildOpenGraph } from '@/lib/seo'
 import { BolBtn, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator } from '@/components/MDXComponents'
 import { TableOfContents } from '@/components/TableOfContents'
 import { BlogCard } from '@/components/BlogCard'
@@ -14,9 +14,7 @@ const components = {
       {...props}
       width={1200}
       height={630}
-      priority
-      fetchPriority="high"
-      loading="eager"
+      loading="lazy"
       alt={props.alt || ''}
     />
   ), BolBtn, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator, TableOfContents }
@@ -60,7 +58,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const cat = CATEGORIES[post.category] || { label: post.category, color: '#E2001A', description: '' }
   const related = getRelatedPosts(post.slug, post.category, 3)
-  const schema = post.schema === 'review' ? schemaReview(post) : schemaArticle(post)
+  const schema = schemaArticle(post)
   const bc = schemaBreadcrumb([
     { name: 'Home', url: '/' },
     { name: cat.label, url: `/categorie/${post.category}/` },
