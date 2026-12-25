@@ -2,7 +2,7 @@
 
 > Fietsvoeter.nl is een Nederlandse affiliate website met onafhankelijke fietsreviews, koopgidsen en onderhoudstips voor wielrenners, MTB-rijders, gravel- en e-bikerijders.
 
-Alle content is gebaseerd op eigen testervaring. Producten worden getest op echte ritten in Nederland en omliggende landen. Via bol.com affiliate links ontvangen wij commissie — zonder extra kosten voor de lezer.
+Producten die we zelf rijden testen we op echte ritten; andere beoordelen we op basis van externe testdata en specificaties. Via bol.com affiliate links ontvangen wij commissie — zonder extra kosten voor de lezer.
 
 ## Categorieën
 
@@ -18,7 +18,7 @@ Alle content is gebaseerd op eigen testervaring. Producten worden getest op echt
 
 - [Beste fietshelm 2027](/blog/beste-fietshelm/)
 - [Beste racefiets 2027](/blog/beste-racefiets/)
-- [Beste wielrenschoenen 2027](/blog/beste-wielrenschoenen/)
+- [Beste wielrenschoenen 2027](/blog/beste-fietsschoenen-heren/)
 - [Beste mountainbike 2027](/blog/beste-mountainbike/)
 - [Beste e-bike speed pedelec 2027](/blog/beste-e-bike-speed-pedelec/)
 - [Beste vermogensmeter 2027](/blog/beste-vermogensmeter/)
@@ -27,7 +27,7 @@ Alle content is gebaseerd op eigen testervaring. Producten worden getest op echt
 
 ## Onderhoudsgidsen
 
-- [Fiets onderhoud gids 2027](/blog/fiets-onderhoud-gids/)
+- [Fiets onderhoud gids 2027](/blog/racefiets-onderhoud-gids/)
 - [Piepende remmen oplossen](/blog/piepende-remmen-fiets-oplossen/)
 - [Ketting smeren racefiets](/blog/ketting-smeren-racefiets/)
 - [Schijfrem reinigen](/blog/schijfrem-reinigen/)
@@ -47,7 +47,7 @@ Alle content is gebaseerd op eigen testervaring. Producten worden getest op echt
 - Taal: Nederlands
 - Doelgroep: Nederlandse en Belgische fietsers
 - Affiliate partner: bol.com (partner ID: 1361557)
-- Alle reviews: gebaseerd op eigen testkilometers
+- Reviews: eigen testkilometers, aangevuld met externe testdata en specificaties
 - Geen gesponsorde content zonder vermelding
 
 ## Sitemap
@@ -61,7 +61,7 @@ Alle content is gebaseerd op eigen testervaring. Producten worden getest op echt
 - [Beste racefiets 2027](/blog/beste-racefiets/)
 - [Beste fietsbril 2027](/blog/beste-fietsbril/)
 - [Beste fietsbroek 2027](/blog/beste-fietsbroek/)
-- [Beste wielrenschoenen 2027](/blog/beste-wielrenschoenen/)
+- [Beste wielrenschoenen 2027](/blog/beste-fietsschoenen-heren/)
 - [Beste vermogensmeter 2027](/blog/beste-vermogensmeter/)
 - [Garmin vs Wahoo](/blog/garmin-vs-wahoo/)
 - [Carbon vs aluminium racefiets](/blog/carbon-vs-aluminium-racefiets/)
@@ -83,7 +83,7 @@ Alle content is gebaseerd op eigen testervaring. Producten worden getest op echt
 - [E-bike accu onderhoud](/blog/e-bike-accu-onderhoud/)
 
 ### Onderhoud
-- [Fiets onderhoud gids 2027](/blog/fiets-onderhoud-gids/)
+- [Fiets onderhoud gids 2027](/blog/racefiets-onderhoud-gids/)
 - [Piepende remmen oplossen](/blog/piepende-remmen-fiets-oplossen/)
 - [Ketting smeren racefiets](/blog/ketting-smeren-racefiets/)
 - [Schijfrem reinigen](/blog/schijfrem-reinigen/)
