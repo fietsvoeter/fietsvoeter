@@ -12,7 +12,7 @@ export function schemaOrganization() {
   return {
     '@context': 'https://schema.org', '@type': 'Organization',
     name: SITE_NAME, url: SITE_URL,
-    logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/og-default.svg` },
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/og-default.png` },
     contactPoint: { '@type': 'ContactPoint', email: 'info@fietsvoeter.nl', contactType: 'customer service', availableLanguage: 'Dutch' },
   }
 }
@@ -40,6 +40,7 @@ export function schemaArticle(post: Post) {
   return {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: post.title, description: post.metaDescription,
+    ...(post.featuredImage && { image: `${SITE_URL}${post.featuredImage}` }),
     author: schemaAuthor(post),
     publisher: { '@type': 'Organization', name: SITE_NAME },
     datePublished: post.date, dateModified: post.lastmod || post.date,
@@ -77,6 +78,6 @@ export function buildOpenGraph(post: Post) {
     url: `${SITE_URL}/blog/${post.slug}/`,
     siteName: SITE_NAME, locale: 'nl_NL', type: 'article',
     publishedTime: post.date, modifiedTime: post.lastmod || post.date,
-    images: post.featuredImage ? [{ url: post.featuredImage, width: 1200, height: 630, alt: post.imageAlt }] : [{ url: `${SITE_URL}/images/og-default.svg` }],
+    images: post.featuredImage ? [{ url: post.featuredImage, width: 1200, height: 630, alt: post.imageAlt }] : [{ url: `${SITE_URL}/images/og-default.png` }],
   }
 }

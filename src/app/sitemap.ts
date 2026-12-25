@@ -6,25 +6,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date().toISOString()
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: currentDate, changeFrequency: 'daily', priority: 1 },
-    { url: `${baseUrl}/blog/`, lastModified: currentDate, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/over-ons/`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.4 },
-    { url: `${baseUrl}/hoe-wij-testen/`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.4 },
-    { url: `${baseUrl}/contact/`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.3 },
+    { url: `${baseUrl}/`, changeFrequency: 'daily', priority: 1 },
+    { url: `${baseUrl}/blog/`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/over-ons/`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${baseUrl}/hoe-wij-testen/`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${baseUrl}/contact/`, changeFrequency: 'monthly', priority: 0.3 },
     // privacybeleid en affiliate-disclosure bewust NIET in sitemap
   ]
 
   const categories = ['wielrennen', 'mtb', 'gravel', 'e-bike', 'training', 'kleding', 'voeding']
   const categoryPages: MetadataRoute.Sitemap = categories.map((cat) => ({
     url: `${baseUrl}/categorie/${cat}/`,
-    lastModified: currentDate,
+   
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }))
 
   const authorPages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/auteur/olivier-kremer/`, lastModified: currentDate, changeFrequency: 'monthly' as const, priority: 0.3 },
-    { url: `${baseUrl}/auteur/senne-de-jong/`, lastModified: currentDate, changeFrequency: 'monthly' as const, priority: 0.3 },
+    { url: `${baseUrl}/auteur/olivier-kremer/`, changeFrequency: 'monthly' as const, priority: 0.3 },
+    { url: `${baseUrl}/auteur/senne-de-jong/`, changeFrequency: 'monthly' as const, priority: 0.3 },
   ]
 
   const allPosts = await getAllPosts()

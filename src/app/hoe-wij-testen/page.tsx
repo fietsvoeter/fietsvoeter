@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { SITE_NAME } from '@/lib/mdx'
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.fietsvoeter.nl/hoe-wij-testen/' },
   title: `Hoe Wij Testen — ${SITE_NAME}`,
   description: 'Hoe beoordeelt Fietsvoeter.nl fietsproducten? Onze testmethode, databronnen en beoordelingscriteria uitgelegd.',
 }

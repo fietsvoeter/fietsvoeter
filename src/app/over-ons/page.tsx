@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { SITE_NAME } from '@/lib/mdx'
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.fietsvoeter.nl/over-ons/' },
   title: `Over Ons — ${SITE_NAME}`,
   description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olivier Kremer en Senne de Jong — de twee testers achter onze onafhankelijke fietsreviews.',
 }
