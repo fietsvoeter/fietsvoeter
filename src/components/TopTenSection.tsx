@@ -29,13 +29,13 @@ const topItems: TopItem[] = [
   },
   {
     rank: 4,
-    slug: 'gravel-fiets-kopen-gids',
+    slug: 'beste-gravel-fiets',
     title: 'Gravel fiets kopen gids',
     category: 'Gravel'
   },
   {
     rank: 5,
-    slug: 'beste-wielrenschoenen-heren',
+    slug: 'beste-fietsschoenen-heren',
     title: 'Beste wielrenschoenen heren',
     category: 'Kleding'
   },
