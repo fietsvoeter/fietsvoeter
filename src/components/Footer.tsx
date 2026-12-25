@@ -44,8 +44,7 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Juridisch</h4>
             <ul className="space-y-2">
-              <Link href="/over-ons/" className="hover:text-white transition-colors">Over ons</Link>
-              <Link href="/hoe-wij-testen/" className="hover:text-white transition-colors">Hoe wij testen</Link>
+                            <li><Link href="/hoe-wij-testen/" className="text-sm text-gray-500 hover:text-white no-underline transition-colors">Hoe wij testen</Link></li>
               <li><Link href="/privacybeleid/" className="text-sm text-gray-500 hover:text-white no-underline transition-colors">Privacybeleid</Link></li>
               <li><Link href="/affiliate-disclosure/" className="text-sm text-gray-500 hover:text-white no-underline transition-colors">Affiliate disclosure</Link></li>
             </ul>
@@ -53,7 +52,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between gap-3">
-          <p className="text-xs text-gray-600">© {YEAR} {SITE_NAME} — Alle rechten voorbehouden</p>
+          <p className="text-xs text-gray-600">© {YEAR} {SITE_NAME} — Alle rechten voorbehouden · Olsok · KvK 91592283</p>
           <p className="text-xs text-gray-600">Affiliate disclosure: commissie via bol.com partner links</p>
         </div>
         <p className="text-xs text-gray-700 mt-4 leading-relaxed border-t border-gray-800 pt-4">
