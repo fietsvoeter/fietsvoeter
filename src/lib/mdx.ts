@@ -17,6 +17,7 @@ export interface AffiliateProduct {
 
 export interface PostMeta {
   title:           string
+  author:          string
   slug:            string
   date:            string
   lastmod:         string
@@ -51,6 +52,7 @@ export function getAllPosts(): PostMeta[] {
       const rt = readingTime(raw)
       return {
         title:           data.title           || '',
+        author:          data.author          || '',
         slug,
         date:            data.date            || '',
         lastmod:         data.lastmod         || data.date || '',
@@ -81,6 +83,7 @@ export function getPostBySlug(slug: string): Post | null {
   const rt = readingTime(raw)
   return {
     title:           data.title           || '',
+    author:          data.author          || '',
     slug,
     date:            data.date            || '',
     lastmod:         data.lastmod         || data.date || '',

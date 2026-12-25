@@ -24,11 +24,23 @@ export function schemaBreadcrumb(items: { name: string; url: string }[]) {
   }
 }
 
+const AUTHORS: Record<string, string> = {
+  'olivier-kremer': 'Olivier Kremer',
+  'senne-de-jong': 'Senne de Jong',
+}
+
+function schemaAuthor(post: Post) {
+  const name = AUTHORS[post.author]
+  return name
+    ? { '@type': 'Person', name, url: `${SITE_URL}/auteur/${post.author}/` }
+    : { '@type': 'Organization', name: SITE_NAME, url: SITE_URL }
+}
+
 export function schemaArticle(post: Post) {
   return {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: post.title, description: post.metaDescription,
-    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    author: schemaAuthor(post),
     publisher: { '@type': 'Organization', name: SITE_NAME },
     datePublished: post.date, dateModified: post.lastmod || post.date,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}/` },
@@ -43,17 +55,8 @@ export function schemaReview(post: Post) {
     itemReviewed: {
       '@type': 'Product',
       name: post.title,
-      ...(post.rating && {
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: post.rating.toString(),
-          bestRating: '10',
-          worstRating: '1',
-          ratingCount: '1',
-        },
-      }),
     },
-    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    author: schemaAuthor(post),
     publisher: { '@type': 'Organization', name: SITE_NAME },
     datePublished: post.date, dateModified: post.lastmod || post.date,
     ...(post.rating && { reviewRating: { '@type': 'Rating', ratingValue: post.rating.toString(), bestRating: '10' } }),
