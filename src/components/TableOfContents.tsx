@@ -22,7 +22,7 @@ export function TableOfContents() {
 
   useEffect(() => {
     // Geef alle h2/h3 een id als ze er nog geen hebben
-    const headings = Array.from(document.querySelectorAll('article h2, article h3'))
+    const headings = Array.from(document.querySelectorAll('article .prose h2, article .prose h3'))
     
     headings.forEach(h => {
       if (!h.id) {
