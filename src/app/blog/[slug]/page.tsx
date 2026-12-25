@@ -48,7 +48,8 @@ export default async function BlogPostPage({ params }: Props) {
     const { content } = await compileMDX({
       source: post.content || '',
       components,
-      options: { parseFrontmatter: false },
+      // blockJS uit: anders verdwijnen tabellen, FAQ en Lees-ook-blokken. De inhoud komt alleen uit deze repo.
+      options: { parseFrontmatter: false, blockJS: false },
     })
     mdxContent = content
   } catch (e) {
