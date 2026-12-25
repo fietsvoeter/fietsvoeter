@@ -17,15 +17,15 @@ export function BolBtn({
 }: {
   search: string; label: string; url?: string; partner?: string
 }) {
-  const baseHref = url && url.startsWith('https://partner.bol.com') ? url : bolLink(search, partner)
+  // Altijd een zoeklink: die blijft werken als een product uit het assortiment gaat.
+  const baseHref = bolLink(search, partner) + '&name=' + encodeURIComponent(label.slice(0, 60))
   const [href, setHref] = React.useState(baseHref)
 
   React.useEffect(() => {
-    const slug = window.location.pathname.replace(/\/$/, '').split('/').pop() || ''
-    const su1 = encodeURIComponent(slug.slice(0, 50))
-    const su2 = encodeURIComponent(search.slice(0, 50))
-    setHref(baseHref + '&su1=' + su1 + '&su2=' + su2)
-  }, [baseHref, search])
+    // subid = de pagina, zodat je in bol.com ziet welk artikel verkoopt
+    const slug = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'home'
+    setHref(baseHref + '&subid=' + encodeURIComponent(slug.slice(0, 50)))
+  }, [baseHref])
 
   return (
     <a href={href} target="_blank" rel="noopener sponsored nofollow" className="bol-btn">
