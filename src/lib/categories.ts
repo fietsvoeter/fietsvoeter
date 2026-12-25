@@ -4,7 +4,7 @@ export type ContentType = 'listicle' | 'comparison' | 'guide' | 'review'
 export const PARTNER_ID = '1361557'
 export const SITE_URL   = 'https://www.fietsvoeter.nl'
 export const SITE_NAME  = 'Fietsvoeter.nl'
-export const YEAR       = new Date().getFullYear()
+export const YEAR       = Math.max(2027, new Date().getFullYear())
 
 export function bolLink(search: string, partnerId = PARTNER_ID): string {
   const productUrl = `https://www.bol.com/nl/nl/s/?searchtext=${encodeURIComponent(search)}`

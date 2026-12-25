@@ -16,18 +16,18 @@ Alle content is gebaseerd op eigen testervaring. Producten worden getest op echt
 
 ## Populaire koopgidsen
 
-- [Beste fietshelm 2026](/blog/beste-fietshelm/)
-- [Beste racefiets 2026](/blog/beste-racefiets/)
-- [Beste wielrenschoenen 2026](/blog/beste-wielrenschoenen/)
-- [Beste mountainbike 2026](/blog/beste-mountainbike/)
-- [Beste e-bike speed pedelec 2026](/blog/beste-e-bike-speed-pedelec/)
-- [Beste vermogensmeter 2026](/blog/beste-vermogensmeter/)
-- [Beste gravel banden 2026](/blog/beste-gravel-banden/)
-- [Beste MTB helm 2026](/blog/beste-mtb-helm/)
+- [Beste fietshelm 2027](/blog/beste-fietshelm/)
+- [Beste racefiets 2027](/blog/beste-racefiets/)
+- [Beste wielrenschoenen 2027](/blog/beste-wielrenschoenen/)
+- [Beste mountainbike 2027](/blog/beste-mountainbike/)
+- [Beste e-bike speed pedelec 2027](/blog/beste-e-bike-speed-pedelec/)
+- [Beste vermogensmeter 2027](/blog/beste-vermogensmeter/)
+- [Beste gravel banden 2027](/blog/beste-gravel-banden/)
+- [Beste MTB helm 2027](/blog/beste-mtb-helm/)
 
 ## Onderhoudsgidsen
 
-- [Fiets onderhoud gids 2026](/blog/fiets-onderhoud-gids/)
+- [Fiets onderhoud gids 2027](/blog/fiets-onderhoud-gids/)
 - [Piepende remmen oplossen](/blog/piepende-remmen-fiets-oplossen/)
 - [Ketting smeren racefiets](/blog/ketting-smeren-racefiets/)
 - [Schijfrem reinigen](/blog/schijfrem-reinigen/)
@@ -57,33 +57,33 @@ Alle content is gebaseerd op eigen testervaring. Producten worden getest op echt
 ## Alle blogs (volledig overzicht)
 
 ### Wielrennen
-- [Beste fietshelm 2026](/blog/beste-fietshelm/)
-- [Beste racefiets 2026](/blog/beste-racefiets/)
-- [Beste fietsbril 2026](/blog/beste-fietsbril/)
-- [Beste fietsbroek 2026](/blog/beste-fietsbroek/)
-- [Beste wielrenschoenen 2026](/blog/beste-wielrenschoenen/)
-- [Beste vermogensmeter 2026](/blog/beste-vermogensmeter/)
+- [Beste fietshelm 2027](/blog/beste-fietshelm/)
+- [Beste racefiets 2027](/blog/beste-racefiets/)
+- [Beste fietsbril 2027](/blog/beste-fietsbril/)
+- [Beste fietsbroek 2027](/blog/beste-fietsbroek/)
+- [Beste wielrenschoenen 2027](/blog/beste-wielrenschoenen/)
+- [Beste vermogensmeter 2027](/blog/beste-vermogensmeter/)
 - [Garmin vs Wahoo](/blog/garmin-vs-wahoo/)
 - [Carbon vs aluminium racefiets](/blog/carbon-vs-aluminium-racefiets/)
 - [FTP-test uitleg](/blog/ftp-test-uitleg/)
 - [Versnelling afstellen Shimano](/blog/versnelling-afstellen-shimano/)
 
 ### MTB
-- [Beste mountainbike 2026](/blog/beste-mountainbike/)
-- [Beste MTB helm 2026](/blog/beste-mtb-helm/)
-- [Beste MTB banden 2026](/blog/beste-mtb-banden/)
-- [Beste MTB schoenen 2026](/blog/beste-mtb-schoenen/)
+- [Beste mountainbike 2027](/blog/beste-mountainbike/)
+- [Beste MTB helm 2027](/blog/beste-mtb-helm/)
+- [Beste MTB banden 2027](/blog/beste-mtb-banden/)
+- [Beste MTB schoenen 2027](/blog/beste-mtb-schoenen/)
 - [Hardtail vs fully MTB](/blog/hardtail-vs-fully-mtb/)
 
 ### Gravel
-- [Beste gravel banden 2026](/blog/beste-gravel-banden/)
+- [Beste gravel banden 2027](/blog/beste-gravel-banden/)
 
 ### E-bike
-- [Beste e-bike speed pedelec 2026](/blog/beste-e-bike-speed-pedelec/)
+- [Beste e-bike speed pedelec 2027](/blog/beste-e-bike-speed-pedelec/)
 - [E-bike accu onderhoud](/blog/e-bike-accu-onderhoud/)
 
 ### Onderhoud
-- [Fiets onderhoud gids 2026](/blog/fiets-onderhoud-gids/)
+- [Fiets onderhoud gids 2027](/blog/fiets-onderhoud-gids/)
 - [Piepende remmen oplossen](/blog/piepende-remmen-fiets-oplossen/)
 - [Ketting smeren racefiets](/blog/ketting-smeren-racefiets/)
 - [Schijfrem reinigen](/blog/schijfrem-reinigen/)
