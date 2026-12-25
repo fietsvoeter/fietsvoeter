@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { TableOfContents } from '@/components/TableOfContents'
 import { BandendruKCalculator } from '@/components/BandendruKCalculator'
+import { inlineMd } from './inlineMd'
 
 const PARTNER_ID = '1361557'
 const YEAR = new Date().getFullYear()
@@ -18,7 +19,7 @@ export function BolBtn({
   search: string; label: string; url?: string; partner?: string
 }) {
   // Altijd een zoeklink: die blijft werken als een product uit het assortiment gaat.
-  const baseHref = bolLink(search, partner) + '&name=' + encodeURIComponent(label.slice(0, 60))
+  const baseHref = bolLink(search.replace(/\s+20[23]\d\b/g, ''), partner) + '&name=' + encodeURIComponent(label.slice(0, 60))
   const [href, setHref] = React.useState(baseHref)
 
   React.useEffect(() => {
@@ -49,7 +50,7 @@ export function UpdateBadge({ date, changes }: { date: string; changes: string }
 }
 
 export function GeoBlock({ region, text }: { region: string; text: string }) {
-  return <div className="geo-block"><strong>📍 In {region}?</strong> {text}</div>
+  return <div className="geo-block"><strong>📍 In {region}?</strong> {inlineMd(text)}</div>
 }
 
 export function ExpertQuote({ quote, name, role }: { quote: string; name: string; role: string }) {
@@ -60,7 +61,7 @@ export function ExpertQuote({ quote, name, role }: { quote: string; name: string
   }
   return (
     <blockquote className="expert-quote">
-      <p>"{quote}"</p>
+      <p>"{inlineMd(quote)}"</p>
       <footer>{parseLink(name)} — {role}</footer>
     </blockquote>
   )
@@ -74,7 +75,7 @@ export function FAQ({ items }: { items?: { question: string; answer: string }[] 
       {items.map((item, i) => (
         <div key={i} className="mb-4">
           <h3 className="mt-5 mb-2">{item.question}</h3>
-          <p className="text-gray-600 leading-relaxed">{item.answer}</p>
+          <p className="text-gray-600 leading-relaxed">{inlineMd(item.answer)}</p>
         </div>
       ))}
     </div>

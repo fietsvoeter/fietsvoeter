@@ -1,3 +1,4 @@
+import { inlineMd } from '@/components/inlineMd'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getPostsByCategory, CATEGORIES, YEAR, SITE_URL } from '@/lib/mdx'
@@ -47,7 +48,7 @@ export default async function CategoryPage({ params }: Props) {
           <h1 className="font-display font-black text-5xl mb-3" style={{ color: cat.color }}>
             {cat.label}
           </h1>
-          <p className="text-gray-600 max-w-2xl text-base leading-relaxed">{cat.intro}</p>
+          <p className="text-gray-600 max-w-2xl text-base leading-relaxed">{inlineMd(cat.intro)}</p>
           <p className="text-sm text-gray-400 mt-4">
             {posts.length} artikel{posts.length !== 1 ? 'en' : ''} — bijgewerkt {YEAR}
           </p>
@@ -72,7 +73,7 @@ export default async function CategoryPage({ params }: Props) {
       {cat.footer && (
         <div className="border-t border-gray-100 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 py-8">
-            <p className="text-sm text-gray-500 max-w-3xl leading-relaxed">{cat.footer}</p>
+            <p className="text-sm text-gray-500 max-w-3xl leading-relaxed">{inlineMd(cat.footer)}</p>
             {cat.pillars && cat.pillars.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-3">
                 <span className="text-xs text-gray-400 self-center">Beginnen met:</span>
