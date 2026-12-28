@@ -1,7 +1,7 @@
 import { inlineMd } from '@/components/inlineMd'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getPostsByCategory, CATEGORIES, YEAR, SITE_URL } from '@/lib/mdx'
+import { getPostsByCategory, CATEGORIES, SITE_URL } from '@/lib/mdx'
 import { BlogCard } from '@/components/BlogCard'
 import { schemaBreadcrumb } from '@/lib/seo'
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = CATEGORIES[slug as keyof typeof CATEGORIES]
   if (!cat) return {}
   return {
-    title: `${cat.label} Reviews & Koopgidsen ${YEAR} | Fietsvoeter`,
+    title: `${cat.label} Reviews & Koopgidsen`,
     description: cat.metaDesc,
     alternates: { canonical: `${SITE_URL}/categorie/${slug}/` },
   }
@@ -50,7 +50,7 @@ export default async function CategoryPage({ params }: Props) {
           </h1>
           <p className="text-gray-600 max-w-2xl text-base leading-relaxed">{inlineMd(cat.intro)}</p>
           <p className="text-sm text-gray-400 mt-4">
-            {posts.length} artikel{posts.length !== 1 ? 'en' : ''} — bijgewerkt {YEAR}
+            {posts.length} artikel{posts.length !== 1 ? 'en' : ''}
           </p>
         </div>
       </div>

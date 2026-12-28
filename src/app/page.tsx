@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { getAllPosts, CATEGORIES, YEAR, SITE_NAME, SITE_URL } from '@/lib/mdx'
+import { getAllPosts, CATEGORIES, SITE_NAME, SITE_URL } from '@/lib/mdx'
 import { BlogCard } from '@/components/BlogCard'
 
 import { TopTenSection } from '@/components/TopTenSection'
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} Biedt Eerlijke Fietsreviews & Koopgidsen ${YEAR}`,
+  title: `${SITE_NAME} Biedt Eerlijke Fietsreviews & Koopgidsen`,
   description: `De eerlijkste fietsreviews van Nederland. Onafhankelijk getest. Wielrennen, MTB, gravel en e-bike.`,
   alternates: { canonical: SITE_URL },
 }
@@ -50,8 +50,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <div className="grid grid-cols-2 md:grid-cols-4 border-b border-gray-200">
-        {[{num:String(posts.length),label:'Artikelen'},{num:'7',label:'Categorieën'},{num:avgRating,label:'Gemiddeld cijfer (uit 10)'},{num:YEAR.toString(),label:'Bijgewerkt'}].map(({num,label})=>(
+      <div className="grid grid-cols-3 border-b border-gray-200">
+        {[{num:String(posts.length),label:'Artikelen'},{num:'7',label:'Categorieën'},{num:avgRating,label:'Gemiddeld cijfer (uit 10)'}].map(({num,label})=>(
           <div key={label} className="py-5 text-center border-r border-gray-200 last:border-r-0">
             <span className="font-display font-black text-3xl text-brand-red block">{num}</span>
             <span className="text-xs uppercase tracking-wide text-gray-400 mt-1 block">{label}</span>

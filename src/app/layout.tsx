@@ -5,7 +5,7 @@ import '../styles/globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { schemaWebSite, schemaOrganization } from '@/lib/seo'
-import { SITE_URL, SITE_NAME, YEAR } from '@/lib/mdx'
+import { SITE_URL, SITE_NAME } from '@/lib/mdx'
 
 const GA_ID = 'G-6MTGD8V0JL'
 
@@ -28,10 +28,10 @@ const barlowCondensed = Barlow_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} Eerlijke Fietsreviews & Koopgidsen ${YEAR}`,
+    default: `${SITE_NAME} Eerlijke Fietsreviews & Koopgidsen`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: `Onafhankelijke fietsreviews getest op echte ritten in Nederland. Wielrennen, MTB, gravel en e-bike - actuele koopgidsen en onderhoudstips voor ${YEAR}.`,
+  description: `Onafhankelijke fietsreviews getest op echte ritten in Nederland. Wielrennen, MTB, gravel en e-bike - actuele koopgidsen en onderhoudstips.`,
   keywords: ['fietsreviews nederland', 'beste fietshelm', 'beste racefiets', 'wielrennen tips', 'mtb koopgids'],
   authors: [{ name: 'Fietsvoeter.nl Redactie', url: SITE_URL }],
   creator: 'Fietsvoeter.nl',
