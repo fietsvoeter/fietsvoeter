@@ -4,6 +4,7 @@ import matter from 'gray-matter'
 import readingTime from 'reading-time'
 import { Category, ContentType, CATEGORIES } from './categories'
 import { kopZonderJaartal, tekstZonderJaartal, jaarMag } from './jaartal'
+import { zonderHerhaaldeCitaten } from './citaten'
 
 const kop = (t: string, lastmod: string) => jaarMag(t, lastmod) ? t : kopZonderJaartal(t)
 const tekst = (t: string, lastmod: string) => jaarMag(t, lastmod) ? t : tekstZonderJaartal(t)
@@ -112,7 +113,7 @@ export function getPostBySlug(slug: string): Post | null {
     rating:          data.rating,
     readingTime:     `${Math.ceil(rt.minutes)} min lezen`,
     published:       data.published !== false,
-    content: tekst(content, data.lastmod || data.date),
+    content: zonderHerhaaldeCitaten(tekst(content, data.lastmod || data.date), slug),
   } as Post
 }
 
