@@ -109,8 +109,11 @@ export function getPostsByCategory(category: Category): PostMeta[] {
 }
 
 export function getRelatedPosts(slug: string, category: Category, limit = 3): PostMeta[] {
-  return getAllPosts()
-    .filter(p => p.slug !== slug && p.category === category)
+  // De volgende artikelen in de rubriek (rondlopend), zodat elk artikel evenveel links krijgt.
+  const posts = getPostsByCategory(category)
+  const start = posts.findIndex(p => p.slug === slug) + 1
+  return [...posts.slice(start), ...posts.slice(0, start)]
+    .filter(p => p.slug !== slug)
     .slice(0, limit)
 }
 
