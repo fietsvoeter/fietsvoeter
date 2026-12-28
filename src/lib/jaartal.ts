@@ -12,3 +12,12 @@ const maak = (jaar: string) => {
 export const kopZonderJaartal = maak('20[2-3]\\d')
 // Lopende tekst: alleen de jaarstempel vanaf 2027.
 export const tekstZonderJaartal = maak('20(?:2[7-9]|3\\d)')
+
+// Uitzondering: is een artikel kort geleden inhoudelijk bijgewerkt (lastmod vanaf oktober telt
+// voor het volgende jaar), dan mag dát jaartal blijven staan. Het vervalt vanzelf als het verouderd is.
+export function jaarMag(tekst: string, lastmod: string): boolean {
+  const d = new Date(lastmod)
+  if (isNaN(d.getTime())) return false
+  const jaar = d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear()
+  return jaar >= new Date().getFullYear() && tekst.includes(String(jaar))
+}
