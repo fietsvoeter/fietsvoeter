@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return post.published && !hasNoindex
     })
     .map((post) => {
-      const lastmod = (post as any).lastmod || post.date || currentDate
+      const lastmod = post.sitemapDatum || currentDate
       const lastmodDate = new Date(lastmod)
       const isRecent = lastmodDate > thirtyDaysAgo
       const freq: MetadataRoute.Sitemap[0]['changeFrequency'] = isRecent ? 'weekly' : 'monthly'
