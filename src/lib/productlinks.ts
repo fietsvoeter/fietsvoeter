@@ -2,11 +2,9 @@
 // Per artikel: [naam zoals die in de tekst staat, zoekterm op bol.com]
 const LINKS: Record<string, [string, string][]> = {
   'beste-fietshandschoenen-winter': [
-    ['Castelli Spazio 1', 'Castelli Spazio winterhandschoenen'],
-    ['Rapha Pro Team Winter', 'Rapha Pro Team Winter handschoenen'],
-    ['Gore Wear Thermo', 'Gore Wear Thermo fietshandschoenen'],
-    ['Endura FS260-Pro Winter', 'Endura FS260 Winter fietshandschoenen'],
-    ['Decathlon RC900', 'Decathlon RC900 fietshandschoenen'],
+    ['Gorewear C5 Gore-Tex Thermo', 'Gorewear C5 Gore-Tex Thermo handschoenen'],
+    ['Van Rysel 900', 'Van Rysel 900 winter fietshandschoenen'],
+    ['Castelli Estremo', 'Castelli Estremo handschoenen'],
   ],
   'beste-mtb-onder-500': [
     ['Trek Marlin 5', 'Trek Marlin 5 mountainbike'],
