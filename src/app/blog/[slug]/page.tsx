@@ -4,7 +4,8 @@ import type { Metadata } from 'next'
 import { compileMDX } from 'next-mdx-remote/rsc'
 import { getPostBySlug, getAllSlugs, getRelatedPosts, CATEGORIES, SITE_URL } from '@/lib/mdx'
 import { schemaArticle, schemaBreadcrumb, buildOpenGraph } from '@/lib/seo'
-import { BolBtn, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator } from '@/components/MDXComponents'
+import { linkProducten } from '@/lib/productlinks'
+import { BolBtn, BolTekst, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator } from '@/components/MDXComponents'
 import { TableOfContents } from '@/components/TableOfContents'
 import { BlogCard } from '@/components/BlogCard'
 
@@ -17,7 +18,7 @@ const components = {
       loading="lazy"
       alt={props.alt || ''}
     />
-  ), BolBtn, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator, TableOfContents }
+  ), BolBtn, BolTekst, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator, TableOfContents }
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -46,7 +47,7 @@ export default async function BlogPostPage({ params }: Props) {
   let mdxContent: React.ReactNode = null
   try {
     const { content } = await compileMDX({
-      source: post.content || '',
+      source: linkProducten(slug, post.content || ''),
       components,
       // blockJS uit: anders verdwijnen tabellen, FAQ en Lees-ook-blokken. De inhoud komt alleen uit deze repo.
       options: { parseFrontmatter: false, blockJS: false },
