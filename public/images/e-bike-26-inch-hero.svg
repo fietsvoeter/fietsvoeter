@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Barlow,Arial,sans-serif">
+<rect width="1200" height="630" fill="#fff5f5"/><rect width="14" height="630" fill="#e2001a"/>
+<text x="80" y="130" font-size="34" font-weight="700" fill="#e2001a">KOOPGIDS E-BIKE</text>
+<text x="80" y="260" font-size="112" font-weight="800" fill="#111">E-BIKE</text>
+<text x="80" y="375" font-size="112" font-weight="800" fill="#111">26 INCH</text>
+<text x="80" y="465" font-size="34" fill="#444">Lage instap, accu en prijs</text>
+<text x="80" y="565" font-size="30" font-weight="800" fill="#e2001a">fietsvoeter.nl</text>
+<g fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="680" cy="430" r="105"/><circle cx="1050" cy="430" r="105"/>
+<path d="M680 430H850L985 255L1050 430M850 430L790 250M985 255L960 210H1010M760 250H825M985 255Q900 420 850 430" stroke="#e2001a"/>
+<path d="M660 310H780"/></g><rect x="670" y="272" width="100" height="30" rx="8" fill="#111"/><circle cx="850" cy="430" r="26" fill="#111"/>
+</svg>
