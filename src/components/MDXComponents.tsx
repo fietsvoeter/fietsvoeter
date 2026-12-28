@@ -25,6 +25,15 @@ export function BolBtn({
   )
 }
 
+// Productnaam in de tekst als partnerlink; werkt via hetzelfde script als de knoppen.
+export function BolTekst({ search, children }: { search: string; children: string }) {
+  return (
+    <a href={`https://www.bol.com/nl/nl/s/?searchtext=${encodeURIComponent(search)}`} data-bol={`tekst: ${search}`.slice(0, 60)} data-partner={PARTNER_ID} target="_blank" rel="noopener sponsored nofollow">
+      {children}
+    </a>
+  )
+}
+
 export function Disclaimer() {
   return (
     <div className="disclaimer">
