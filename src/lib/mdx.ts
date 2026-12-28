@@ -9,6 +9,10 @@ export { CATEGORIES, PARTNER_ID, SITE_URL, SITE_NAME, YEAR, bolLink } from './ca
 
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog')
 
+// Op 25-12-2026 werden tabellen, FAQ en Lees-ook in alle artikelen zichtbaar; ouder dan dat is geen artikel.
+const CONTENT_SINDS = '2026-12-25'
+const laatstGewijzigd = (d: string) => (d && new Date(d) > new Date(CONTENT_SINDS) ? d : CONTENT_SINDS)
+
 export interface AffiliateProduct {
   product:   string
   bolSearch: string
@@ -55,7 +59,7 @@ export function getAllPosts(): PostMeta[] {
         author:          data.author          || '',
         slug,
         date:            data.date            || '',
-        lastmod:         data.lastmod         || data.date || '',
+        lastmod:         laatstGewijzigd(data.lastmod || data.date),
         category:        data.category        || 'wielrennen',
         contentType:     data.contentType     || 'guide',
         keywords:        data.keywords        || [],
@@ -86,7 +90,7 @@ export function getPostBySlug(slug: string): Post | null {
     author:          data.author          || '',
     slug,
     date:            data.date            || '',
-    lastmod:         data.lastmod         || data.date || '',
+    lastmod:         laatstGewijzigd(data.lastmod || data.date),
     category:        data.category        || 'wielrennen',
     contentType:     data.contentType     || 'guide',
     keywords:        data.keywords        || [],
