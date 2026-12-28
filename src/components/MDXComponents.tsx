@@ -8,28 +8,18 @@ import { inlineMd } from './inlineMd'
 const PARTNER_ID = '1361557'
 const YEAR = new Date().getFullYear()
 
-function bolLink(search: string, partnerId = PARTNER_ID): string {
-  const productUrl = `https://www.bol.com/nl/nl/s/?searchtext=${encodeURIComponent(search)}`
-  return `https://partner.bol.com/click/click?p=2&t=url&s=${partnerId}&f=TXL&url=${encodeURIComponent(productUrl)}`
-}
-
+// In de pagina staat een gewone bol.com-zoeklink. Pas bij een echte klik of tik maakt het
+// script in layout.tsx er de partnerlink van, zodat scanners en bots die niet volgen.
 export function BolBtn({
-  search, label, url, partner = PARTNER_ID,
+  search, label, partner = PARTNER_ID,
 }: {
   search: string; label: string; url?: string; partner?: string
 }) {
   // Altijd een zoeklink: die blijft werken als een product uit het assortiment gaat.
-  const baseHref = bolLink(search.replace(/\s+20[23]\d\b/g, ''), partner) + '&name=' + encodeURIComponent(label.slice(0, 60))
-  const [href, setHref] = React.useState(baseHref)
-
-  React.useEffect(() => {
-    // subid = de pagina, zodat je in bol.com ziet welk artikel verkoopt
-    const slug = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'home'
-    setHref(baseHref + '&subid=' + encodeURIComponent(slug.slice(0, 50)))
-  }, [baseHref])
+  const href = `https://www.bol.com/nl/nl/s/?searchtext=${encodeURIComponent(search.replace(/\s+20[23]\d\b/g, ''))}`
 
   return (
-    <a href={href} target="_blank" rel="noopener sponsored nofollow" className="bol-btn">
+    <a href={href} data-bol={label.slice(0, 60)} data-partner={partner} target="_blank" rel="noopener sponsored nofollow" className="bol-btn">
       <span className="bol-dot">●</span>{label} op bol.com
     </a>
   )

@@ -76,6 +76,9 @@ export const metadata: Metadata = {
   verification: { google: "N_D_e6LAzOe2VMtZaVbu_d6B7GpKeiQuByjGOVFSLVo" },
 }
 
+// Maakt van een bol.com-knop een partnerlink zodra iemand hem echt aanraakt. subid = de pagina.
+const BOL_PARTNERLINK = `(function(){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-bol]');if(!a)return;var h=a.getAttribute('href');if(h.indexOf('https://www.bol.com/')!==0)return;var s=location.pathname.replace(/\\/$/,'').split('/').pop()||'home';a.setAttribute('href','https://partner.bol.com/click/click?p=2&t=url&s='+a.getAttribute('data-partner')+'&f=TXL&url='+encodeURIComponent(h)+'&name='+encodeURIComponent(a.getAttribute('data-bol'))+'&subid='+encodeURIComponent(s.slice(0,50)))}['pointerdown','mousedown','touchstart','keydown','click','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,f,true)})})();`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="nl" className={`${barlow.variable} ${barlowCondensed.variable}`}>
@@ -110,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
+        <script dangerouslySetInnerHTML={{ __html: BOL_PARTNERLINK }} />
       </body>
     </html>
   )
