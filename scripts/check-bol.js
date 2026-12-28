@@ -19,9 +19,14 @@ for (const naam of fs.readdirSync(map).filter(f => f.endsWith('.mdx'))) {
   if (producten !== zoektermen) fouten.push(`${naam}: product zonder bolSearch bovenin het bestand`)
 }
 
-const code = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'MDXComponents.tsx'), 'utf8')
-if (!code.includes("PARTNER_ID = '1361557'") || !code.includes('https://partner.bol.com/click/click')) {
-  fouten.push('MDXComponents.tsx: partner-ID of bol.com-linkadres ontbreekt')
+const lees = (...p) => fs.readFileSync(path.join(__dirname, '..', 'src', ...p), 'utf8')
+const knopCode = lees('components', 'MDXComponents.tsx')
+const linkCode = lees('app', 'layout.tsx')
+if (!knopCode.includes("PARTNER_ID = '1361557'") || !knopCode.includes('data-bol=')) {
+  fouten.push('MDXComponents.tsx: partner-ID of knopkenmerk ontbreekt')
+}
+if (!linkCode.includes('https://partner.bol.com/click/click') || !linkCode.includes('__html: BOL_PARTNERLINK')) {
+  fouten.push('layout.tsx: script dat de partnerlink maakt ontbreekt')
 }
 
 if (fouten.length) {
