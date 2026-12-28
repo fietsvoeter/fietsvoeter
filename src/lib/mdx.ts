@@ -3,7 +3,10 @@ import path from 'path'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
 import { Category, ContentType, CATEGORIES } from './categories'
-import { kopZonderJaartal, tekstZonderJaartal } from './jaartal'
+import { kopZonderJaartal, tekstZonderJaartal, jaarMag } from './jaartal'
+
+const kop = (t: string, lastmod: string) => jaarMag(t, lastmod) ? t : kopZonderJaartal(t)
+const tekst = (t: string, lastmod: string) => jaarMag(t, lastmod) ? t : tekstZonderJaartal(t)
 
 export type { Category, ContentType }
 export { CATEGORIES, PARTNER_ID, SITE_URL, SITE_NAME, YEAR, bolLink } from './categories'
@@ -58,7 +61,7 @@ export function getAllPosts(): PostMeta[] {
       const { data } = matter(raw)
       const rt = readingTime(raw)
       return {
-        title:           kopZonderJaartal(data.title || ''),
+        title:           kop(data.title || '', data.lastmod || data.date),
         author:          data.author          || '',
         slug,
         date:            data.date            || '',
@@ -67,11 +70,11 @@ export function getAllPosts(): PostMeta[] {
         category:        data.category        || 'wielrennen',
         contentType:     data.contentType     || 'guide',
         keywords:        (data.keywords || []).map((k: string) => kopZonderJaartal(String(k))),
-        metaTitle:       kopZonderJaartal(data.metaTitle || data.title || ''),
-        metaDescription: kopZonderJaartal(data.metaDescription || ''),
+        metaTitle:       kop(data.metaTitle || data.title || '', data.lastmod || data.date),
+        metaDescription: kop(data.metaDescription || '', data.lastmod || data.date),
         featuredImage:   data.featuredImage   || '',
-        imageAlt:        kopZonderJaartal(data.imageAlt || ''),
-        excerpt:         kopZonderJaartal(data.excerpt || ''),
+        imageAlt:        kop(data.imageAlt || '', data.lastmod || data.date),
+        excerpt:         kop(data.excerpt || '', data.lastmod || data.date),
         affiliate:       data.affiliate       || [],
         schema:          data.schema          || 'article',
         rating:          data.rating,
@@ -90,7 +93,7 @@ export function getPostBySlug(slug: string): Post | null {
   const { data, content } = matter(raw)
   const rt = readingTime(raw)
   return {
-    title:           kopZonderJaartal(data.title || ''),
+    title:           kop(data.title || '', data.lastmod || data.date),
     author:          data.author          || '',
     slug,
     date:            data.date            || '',
@@ -99,17 +102,17 @@ export function getPostBySlug(slug: string): Post | null {
     category:        data.category        || 'wielrennen',
     contentType:     data.contentType     || 'guide',
     keywords:        (data.keywords || []).map((k: string) => kopZonderJaartal(String(k))),
-    metaTitle:       kopZonderJaartal(data.metaTitle || data.title || ''),
-    metaDescription: kopZonderJaartal(data.metaDescription || ''),
+    metaTitle:       kop(data.metaTitle || data.title || '', data.lastmod || data.date),
+    metaDescription: kop(data.metaDescription || '', data.lastmod || data.date),
     featuredImage:   data.featuredImage   || '',
-    imageAlt:        kopZonderJaartal(data.imageAlt || ''),
-    excerpt:         kopZonderJaartal(data.excerpt || ''),
+    imageAlt:        kop(data.imageAlt || '', data.lastmod || data.date),
+    excerpt:         kop(data.excerpt || '', data.lastmod || data.date),
     affiliate:       data.affiliate       || [],
     schema:          data.schema          || 'article',
     rating:          data.rating,
     readingTime:     `${Math.ceil(rt.minutes)} min lezen`,
     published:       data.published !== false,
-    content: tekstZonderJaartal(content),
+    content: tekst(content, data.lastmod || data.date),
   } as Post
 }
 
