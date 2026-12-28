@@ -3,7 +3,7 @@ import BlogClient from './BlogClient'
 
 export const metadata = {
   alternates: { canonical: 'https://www.fietsvoeter.nl/blog/' },
-  title: 'Alle Fietsreviews & Koopgidsen 2027 | Fietsvoeter.nl',
+  title: 'Alle Fietsreviews & Koopgidsen',
   description: 'Onafhankelijke fietsreviews en koopgidsen voor wielrennen, MTB, gravel en e-bike. Getest op eigen ritten.',
 }
 
