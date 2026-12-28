@@ -3,13 +3,15 @@ import path from 'path'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
 import { Category, ContentType, CATEGORIES } from './categories'
+import { kopZonderJaartal, tekstZonderJaartal } from './jaartal'
 
 export type { Category, ContentType }
 export { CATEGORIES, PARTNER_ID, SITE_URL, SITE_NAME, YEAR, bolLink } from './categories'
 
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog')
 
-// Op 25-12-2026 werden tabellen, FAQ en Lees-ook in alle artikelen zichtbaar; ouder dan dat is geen artikel.
+// Alleen voor de sitemap: op 25-12-2026 werden tabellen, FAQ en Lees-ook in alle artikelen zichtbaar.
+// De datum die bezoekers zien (lastmod) is de laatste inhoudelijke wijziging uit het artikel zelf.
 const CONTENT_SINDS = '2026-12-25'
 const laatstGewijzigd = (d: string) => (d && new Date(d) > new Date(CONTENT_SINDS) ? d : CONTENT_SINDS)
 
@@ -25,6 +27,7 @@ export interface PostMeta {
   slug:            string
   date:            string
   lastmod:         string
+  sitemapDatum:    string
   category:        Category
   contentType:     ContentType
   keywords:        string[]
@@ -55,19 +58,20 @@ export function getAllPosts(): PostMeta[] {
       const { data } = matter(raw)
       const rt = readingTime(raw)
       return {
-        title:           data.title           || '',
+        title:           kopZonderJaartal(data.title || ''),
         author:          data.author          || '',
         slug,
         date:            data.date            || '',
-        lastmod:         laatstGewijzigd(data.lastmod || data.date),
+        lastmod:         data.lastmod || data.date || '',
+        sitemapDatum:    laatstGewijzigd(data.lastmod || data.date),
         category:        data.category        || 'wielrennen',
         contentType:     data.contentType     || 'guide',
-        keywords:        data.keywords        || [],
-        metaTitle:       data.metaTitle       || data.title || '',
-        metaDescription: data.metaDescription || '',
+        keywords:        (data.keywords || []).map((k: string) => kopZonderJaartal(String(k))),
+        metaTitle:       kopZonderJaartal(data.metaTitle || data.title || ''),
+        metaDescription: kopZonderJaartal(data.metaDescription || ''),
         featuredImage:   data.featuredImage   || '',
-        imageAlt:        data.imageAlt        || '',
-        excerpt:         data.excerpt         || '',
+        imageAlt:        kopZonderJaartal(data.imageAlt || ''),
+        excerpt:         kopZonderJaartal(data.excerpt || ''),
         affiliate:       data.affiliate       || [],
         schema:          data.schema          || 'article',
         rating:          data.rating,
@@ -86,25 +90,26 @@ export function getPostBySlug(slug: string): Post | null {
   const { data, content } = matter(raw)
   const rt = readingTime(raw)
   return {
-    title:           data.title           || '',
+    title:           kopZonderJaartal(data.title || ''),
     author:          data.author          || '',
     slug,
     date:            data.date            || '',
-    lastmod:         laatstGewijzigd(data.lastmod || data.date),
+    lastmod:         data.lastmod || data.date || '',
+        sitemapDatum:    laatstGewijzigd(data.lastmod || data.date),
     category:        data.category        || 'wielrennen',
     contentType:     data.contentType     || 'guide',
-    keywords:        data.keywords        || [],
-    metaTitle:       data.metaTitle       || data.title || '',
-    metaDescription: data.metaDescription || '',
+    keywords:        (data.keywords || []).map((k: string) => kopZonderJaartal(String(k))),
+    metaTitle:       kopZonderJaartal(data.metaTitle || data.title || ''),
+    metaDescription: kopZonderJaartal(data.metaDescription || ''),
     featuredImage:   data.featuredImage   || '',
-    imageAlt:        data.imageAlt        || '',
-    excerpt:         data.excerpt         || '',
+    imageAlt:        kopZonderJaartal(data.imageAlt || ''),
+    excerpt:         kopZonderJaartal(data.excerpt || ''),
     affiliate:       data.affiliate       || [],
     schema:          data.schema          || 'article',
     rating:          data.rating,
     readingTime:     `${Math.ceil(rt.minutes)} min lezen`,
     published:       data.published !== false,
-    content,
+    content: tekstZonderJaartal(content),
   } as Post
 }
 
