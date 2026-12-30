@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { CATEGORIES } from '@/lib/categories'
 
 export interface PostMeta {
   slug: string
@@ -30,10 +31,10 @@ export function BlogCard({ post }: BlogCardProps) {
   } = post
 
   return (
-    <Link href={`/blog/${slug}/`} className="group block">
+    <Link href={`/blog/${slug}/`} className="group block hover:no-underline">
       <article className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-200">
         {featuredImage && (
-          <div className="relative w-full h-44 overflow-hidden">
+          <div className="relative w-full aspect-[1200/630] overflow-hidden">
             <Image
               src={featuredImage}
               alt={imageAlt || title}
@@ -47,18 +48,18 @@ export function BlogCard({ post }: BlogCardProps) {
         <div className="p-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-brand-red">
-              {category}
+              {CATEGORIES[category as keyof typeof CATEGORIES]?.label ?? category}
             </span>
             {rating && (
-              <span className="text-xs text-gray-500">{rating}/10</span>
+              <span className="text-xs text-gray-600">{String(rating).replace('.', ',')}/10</span>
             )}
           </div>
-          <h2 className="font-bold text-gray-900 text-base leading-snug mb-2 group-hover:text-brand-red transition-colors">
+          <h2 className="font-bold text-gray-900 text-lg leading-snug mt-0 mb-2 group-hover:text-brand-red transition-colors">
             {title}
           </h2>
           <p className="text-gray-600 text-sm line-clamp-2">{excerpt}</p>
           {date && (
-            <p className="text-xs text-gray-400 mt-3">{date}</p>
+            <p className="text-xs text-gray-500 mt-3">{new Date(date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
           )}
         </div>
       </article>

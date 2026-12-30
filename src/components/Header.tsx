@@ -23,7 +23,7 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              className="text-xs font-medium uppercase tracking-wide text-gray-500 px-3 py-1 rounded hover:text-gray-900 transition-colors no-underline"
+              className="text-xs font-medium uppercase tracking-wide text-gray-600 px-3 py-1 rounded hover:text-gray-900 transition-colors no-underline"
             >
               {label}
             </Link>
@@ -32,15 +32,17 @@ export function Header() {
 
         <Link
           href="/blog/"
-          className="hidden md:block text-xs font-semibold uppercase tracking-wide bg-brand-red text-white px-4 py-2 rounded no-underline hover:opacity-90"
+          className="hidden md:block text-xs font-semibold uppercase tracking-wide bg-brand-red text-white px-4 py-2 rounded no-underline whitespace-nowrap hover:bg-brand-red-dark hover:text-white"
         >
           Alle reviews
         </Link>
 
         <button
-          className="md:hidden p-2 text-gray-600"
+          className="md:hidden p-3 -mr-3 text-gray-700"
           onClick={() => setOpen(!open)}
-          aria-label="Menu openen"
+          aria-label={open ? 'Menu sluiten' : 'Menu openen'}
+          aria-expanded={open}
+          aria-controls="mobiel-menu"
         >
           <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
             {open
@@ -52,13 +54,13 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-gray-200 bg-white px-4 py-3 flex flex-col gap-2">
+        <div id="mobiel-menu" className="md:hidden border-t border-gray-200 bg-white px-4 py-3 flex flex-col gap-2">
           {navItems.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               onClick={() => setOpen(false)}
-              className="text-sm font-medium text-gray-700 py-2 border-b border-gray-100 no-underline hover:text-brand-red"
+              className="text-sm font-medium text-gray-700 py-3 border-b border-gray-100 no-underline hover:text-brand-red"
             >
               {label}
             </Link>
@@ -66,7 +68,7 @@ export function Header() {
           <Link
             href="/blog/"
             onClick={() => setOpen(false)}
-            className="mt-2 text-center text-sm font-semibold bg-brand-red text-white py-2 rounded no-underline"
+            className="mt-2 text-center text-sm font-semibold bg-brand-red text-white py-3 rounded no-underline hover:text-white"
           >
             Alle reviews
           </Link>

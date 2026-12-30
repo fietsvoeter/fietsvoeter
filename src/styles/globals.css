@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-barlow: 'Barlow', 'Helvetica Neue', sans-serif;
-  --font-barlow-condensed: 'Barlow Condensed', 'Helvetica Neue', sans-serif;
+  /* de lettertypes komen uit next/font (layout.tsx) */
   --red: #E2001A;
   --red-dark: #B50015;
   --bol-blue: #0000A4;
@@ -14,13 +12,16 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { font-family: var(--font-barlow); color: #222; background: #fff; -webkit-font-smoothing: antialiased; }
-  h1,h2,h3,h4,h5,h6 { font-family: var(--font-barlow-condensed); font-weight: 700; line-height: 1.2; color: #111; }
+  h1,h2,h3,h4,h5,h6 { font-family: var(--font-barlow-condensed); font-weight: 700; line-height: 1.2; color: #111; text-wrap: balance; scroll-margin-top: 72px; }
   h1 { font-size: clamp(22px, 5vw, 42px); font-weight: 900; }
   h2 { font-size: clamp(18px, 3.5vw, 30px); margin-top: 2rem; }
   h3 { font-size: clamp(16px, 2.5vw, 22px); margin-top: 1.5rem; }
   p { line-height: 1.75; }
   a { color: var(--red); text-decoration: none; }
   a:hover { text-decoration: underline; color: var(--red-dark); }
+  :focus-visible { outline: 3px solid #0055A5; outline-offset: 2px; }
+  footer :focus-visible { outline-color: #fff; }
+  footer.site-footer a:hover { color: #fff; }
   img { max-width: 100%; height: auto; border-radius: 6px; display: block; }
 }
 
@@ -38,67 +39,64 @@
     border-radius: 4px;
     text-decoration: none !important;
     margin: 12px 0;
-    transition: opacity 0.15s;
-    font-size: 14px;
+    transition: background-color 0.15s;
+    font-size: 15px;
     width: 100%;
     max-width: 460px;
     justify-content: center;
     min-height: 48px; /* touch target */
     box-sizing: border-box;
   }
-  .bol-btn:hover { opacity: 0.88; }
+  .bol-btn:hover { background: #000080; }
   .bol-dot { color: #FFD600 !important; flex-shrink: 0; }
 
   /* === Disclaimer === */
   .disclaimer {
-    background: #fff8f8;
-    border-left: 4px solid var(--red);
-    padding: 14px 16px;
-    margin: 0 0 28px;
-    font-size: 14px;
-    border-radius: 0 6px 6px 0;
-    line-height: 1.7;
+    padding: 0 0 16px;
+    margin: 0 0 16px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #4b5563;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
   /* === Update badge === */
   .update-badge {
-    background: #f0fff4;
-    border: 1px solid #28a745;
-    border-radius: 4px;
-    padding: 10px 16px;
+    color: #4b5563;
     margin-bottom: 24px;
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
   /* === Geo block === */
   .geo-block {
-    background: #f0f7ff;
-    border-left: 4px solid #0073aa;
-    padding: 12px 16px;
+    background: #f9fafb;
+    padding: 14px 18px;
     margin: 24px 0;
-    font-size: 13px;
-    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+    border-radius: 6px;
     line-height: 1.6;
   }
 
   /* === Expert quote === */
   .expert-quote {
-    border-left: 3px solid var(--red);
-    margin: 24px 0;
-    padding: 16px 20px;
-    background: #fafafa;
-    border-radius: 0 4px 4px 0;
+    border: 0;
+    border-top: 3px solid var(--red);
+    margin: 32px 0;
+    padding: 18px 0 0;
+    font-style: normal;
   }
-  .expert-quote p { font-style: italic; color: #333; margin: 0 0 8px; }
-  .expert-quote footer { font-size: 12px; color: #666; }
+  /* het aanhalingsteken hangt buiten de tekst, zodat elke regel op dezelfde lijn begint */
+  .expert-quote p { font-weight: 500; color: #222; margin: 0 0 8px; text-indent: -0.42em; padding-left: 0.42em; }
+  .expert-quote p::before, .expert-quote p::after { content: none !important; }
+  .expert-quote footer { font-size: 14px; color: #4b5563; padding-left: 0.42em; }
 
   /* === Score badge === */
   .score-badge {
     display: inline-block;
     background: var(--red);
     color: white;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 3px;
@@ -110,13 +108,13 @@
     display: inline-block;
     background: #f0f0f0;
     color: #555;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     padding: 6px 14px;
     border-radius: 99px;
     border: 1px solid #e0e0e0;
     text-decoration: none;
-    transition: all 0.15s;
+    transition: background-color 0.15s, color 0.15s;
     white-space: nowrap;
     min-height: 36px;
     line-height: 1.5;
@@ -134,9 +132,9 @@
     border-radius: 6px;
     overflow: hidden;
     background: white;
-    transition: all 0.15s;
+    transition: border-color 0.15s;
   }
-  .blog-card:hover { border-color: var(--red); transform: translateY(-2px); }
+  .blog-card:hover { border-color: var(--red); }
 
   /* === Vergelijkingstabel === */
   .compare-table-wrap {
@@ -148,20 +146,21 @@
   .compare-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 15px;
     min-width: 480px;
+    font-variant-numeric: tabular-nums;
   }
   .compare-table th {
-    background: var(--red);
+    background: #111827;
     color: white;
     padding: 10px 12px;
     text-align: left;
     font-weight: 600;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: 14px;
   }
   .compare-table tr:nth-child(even) { background: #f9f9f9; }
-  .compare-table tr:first-child td { font-weight: 700; background: #fff8f8; }
+  .compare-table tbody tr:first-child td { font-weight: 600; }
   .compare-table td { padding: 10px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
 
   /* === Prose === */
@@ -171,7 +170,8 @@
   .prose-fietsvoeter h3 { font-family: var(--font-barlow-condensed); }
   .prose-fietsvoeter a { color: var(--red); }
   .prose-fietsvoeter figure { margin: 28px 0; }
-  .prose-fietsvoeter figcaption { font-size: 12px; color: #666; margin-top: 8px; font-style: italic; }
+  .prose-fietsvoeter figcaption { font-size: 14px; color: #4b5563; margin-top: 8px; font-style: normal; }
+  .prose-fietsvoeter .text-gray-400 { color: #4b5563; }
   .prose-fietsvoeter strong { font-weight: 600; }
 }
 
@@ -185,30 +185,24 @@
 /* === Mobile-specifieke verbeteringen === */
 @media (max-width: 640px) {
   /* Meer lucht op kleine schermen */
-  .disclaimer, .geo-block, .update-badge { font-size: 13px; padding: 12px 14px; }
-  .expert-quote { padding: 12px 14px; }
 
   /* Bol knoppen volledig breed op mobiel */
-  .bol-btn { max-width: 100%; font-size: 13px; padding: 13px 16px; }
+  .bol-btn { max-width: 100%; padding: 13px 16px; }
 
   /* Vergelijkingstabellen kleiner op mobiel */
-  .compare-table { font-size: 12px; min-width: 380px; }
+  .compare-table { font-size: 14px; min-width: 420px; }
   .compare-table th, .compare-table td { padding: 8px 10px; }
-
-  /* Voeg scroll-hint toe aan tabellen */
-  .compare-table-wrap::after {
-    content: '';
-    display: block;
-    height: 2px;
-    background: linear-gradient(to right, transparent, #e0e0e0 30%, transparent);
-    margin-top: 4px;
-  }
 }
 
 /* === Tap targets: minimaal 44px === */
 @media (pointer: coarse) {
   .bol-btn { min-height: 52px; }
   .cat-pill { min-height: 44px; padding: 10px 16px; }
-  a { min-height: 44px; display: inline-flex; align-items: center; }
-  a.bol-btn, a.cat-pill { display: flex; }
+  /* Alleen losse links in lijsten en menu's; links in lopende tekst moeten gewoon meelopen. */
+  .site-footer li a, .site-footer li button, .toc a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

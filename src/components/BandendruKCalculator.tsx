@@ -1,6 +1,11 @@
 'use client'
 import { useState } from 'react'
 
+// Bovengrens in psi per bandbreedte. 25-32 mm: maximum van Continental voor de GP5000 S TR op een velg met haak;
+// 23 mm: eigen voorzichtige grens (8 bar). Nooit verhogen zonder bron van de fabrikant.
+const MAX_PSI: Record<number, number> = { 23: 116, 25: 109, 26: 101, 28: 94, 30: 73, 32: 73 }
+const HOOKLESS_MAX = 73
+
 // Silca-gebaseerde bandendruk berekening
 function berekenDruk(params: {
   gewicht: number
@@ -44,12 +49,20 @@ function berekenDruk(params: {
   psiVoor = Math.max(psiVoor, tubeless ? 55 : 65)
   psiAchter = Math.max(psiAchter, tubeless ? 60 : 70)
 
+  // Maximum veiligheidsgrens
+  const max = MAX_PSI[breedte] ?? HOOKLESS_MAX
+  const begrensd = psiVoor > max || psiAchter > max
+  psiVoor = Math.min(psiVoor, max)
+  psiAchter = Math.min(psiAchter, max)
+
   // Afronden op 1 psi
   return {
     voor: Math.round(psiVoor),
     achter: Math.round(psiAchter),
     voorBar: Math.round(psiVoor * 0.0689476 * 10) / 10,
     achterBar: Math.round(psiAchter * 0.0689476 * 10) / 10,
+    max,
+    begrensd,
   }
 }
 
@@ -83,7 +96,7 @@ export function BandendruKCalculator() {
       {/* Header */}
       <div className="bg-gray-900 px-6 py-5">
         <h3 className="text-white font-bold text-xl mb-1">Bandendruk Calculator</h3>
-        <p className="text-gray-400 text-sm">Bereken je optimale PSI op basis van gewicht, band en ondergrond</p>
+        <p className="text-gray-300 text-sm">Bereken je optimale PSI op basis van gewicht, band en ondergrond</p>
       </div>
 
       <div className="bg-white p-6">
@@ -103,7 +116,7 @@ export function BandendruKCalculator() {
                 onChange={e => { setGewicht(+e.target.value); setBerekend(true) }}
                 className="w-full accent-red-600 h-2 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-gray-400 mt-1">
+              <div className="flex justify-between text-xs text-gray-500 mt-1">
                 <span>50 kg</span><span>120 kg</span>
               </div>
             </div>
@@ -119,7 +132,7 @@ export function BandendruKCalculator() {
                 onChange={e => { setFietsGewicht(+e.target.value); setBerekend(true) }}
                 className="w-full accent-red-600 h-2 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-gray-400 mt-1">
+              <div className="flex justify-between text-xs text-gray-500 mt-1">
                 <span>6 kg</span><span>15 kg</span>
               </div>
             </div>
@@ -132,7 +145,7 @@ export function BandendruKCalculator() {
                   <button
                     key={b}
                     onClick={() => { setBreedte(b); setBerekend(true) }}
-                    className={`px-3 py-2 rounded-lg text-sm font-bold border-2 transition-all ${
+                    className={`px-3 py-2 rounded-lg text-sm font-bold border-2 transition-colors ${
                       breedte === b
                         ? 'bg-red-600 border-red-600 text-white'
                         : 'border-gray-200 text-gray-600 hover:border-red-300'
@@ -155,14 +168,14 @@ export function BandendruKCalculator() {
                   <button
                     key={String(opt.val)}
                     onClick={() => { setTubeless(opt.val); setBerekend(true) }}
-                    className={`flex-1 py-2 px-3 rounded-lg border-2 text-left transition-all ${
+                    className={`flex-1 py-2 px-3 rounded-lg border-2 text-left transition-colors ${
                       tubeless === opt.val
                         ? 'bg-red-600 border-red-600 text-white'
                         : 'border-gray-200 text-gray-600 hover:border-red-300'
                     }`}
                   >
                     <div className="font-bold text-sm">{opt.label}</div>
-                    <div className={`text-xs ${tubeless === opt.val ? 'text-red-100' : 'text-gray-400'}`}>{opt.sub}</div>
+                    <div className={`text-xs ${tubeless === opt.val ? 'text-white' : 'text-gray-500'}`}>{opt.sub}</div>
                   </button>
                 ))}
               </div>
@@ -176,14 +189,14 @@ export function BandendruKCalculator() {
                   <button
                     key={og.id}
                     onClick={() => { setOndergrond(og.id); setBerekend(true) }}
-                    className={`w-full py-2 px-3 rounded-lg border-2 text-left transition-all flex justify-between items-center ${
+                    className={`w-full py-2 px-3 rounded-lg border-2 text-left transition-colors flex justify-between items-center ${
                       ondergrond === og.id
                         ? 'bg-red-600 border-red-600 text-white'
                         : 'border-gray-200 text-gray-600 hover:border-red-300'
                     }`}
                   >
                     <span className="font-semibold text-sm">{og.label}</span>
-                    <span className={`text-xs ${ondergrond === og.id ? 'text-red-100' : 'text-gray-400'}`}>{og.desc}</span>
+                    <span className={`text-xs ${ondergrond === og.id ? 'text-white' : 'text-gray-500'}`}>{og.desc}</span>
                   </button>
                 ))}
               </div>
@@ -197,7 +210,7 @@ export function BandendruKCalculator() {
 
               {/* Voorwiel */}
               <div className="mb-4">
-                <p className="text-xs text-gray-400 mb-1">Voorwiel (40% gewicht)</p>
+                <p className="text-xs text-gray-500 mb-1">Voorwiel (40% gewicht)</p>
                 <div className="flex items-end justify-center gap-2">
                   <span
                     className="text-5xl font-black"
@@ -205,8 +218,8 @@ export function BandendruKCalculator() {
                   >
                     {resultaat.voor}
                   </span>
-                  <span className="text-gray-400 text-lg mb-1">psi</span>
-                  <span className="text-gray-400 text-sm mb-1.5">/ {resultaat.voorBar} bar</span>
+                  <span className="text-gray-500 text-lg mb-1">psi</span>
+                  <span className="text-gray-500 text-sm mb-1.5">/ {resultaat.voorBar} bar</span>
                 </div>
               </div>
 
@@ -214,7 +227,7 @@ export function BandendruKCalculator() {
 
               {/* Achterwiel */}
               <div className="mb-6">
-                <p className="text-xs text-gray-400 mb-1">Achterwiel (60% gewicht)</p>
+                <p className="text-xs text-gray-500 mb-1">Achterwiel (60% gewicht)</p>
                 <div className="flex items-end justify-center gap-2">
                   <span
                     className="text-5xl font-black"
@@ -222,8 +235,8 @@ export function BandendruKCalculator() {
                   >
                     {resultaat.achter}
                   </span>
-                  <span className="text-gray-400 text-lg mb-1">psi</span>
-                  <span className="text-gray-400 text-sm mb-1.5">/ {resultaat.achterBar} bar</span>
+                  <span className="text-gray-500 text-lg mb-1">psi</span>
+                  <span className="text-gray-500 text-sm mb-1.5">/ {resultaat.achterBar} bar</span>
                 </div>
               </div>
 
@@ -249,7 +262,16 @@ export function BandendruKCalculator() {
                 </p>
               )}
 
-              <p className="text-xs text-gray-400 mt-3">
+              {resultaat.begrensd && (
+                <p role="status" className="text-sm text-gray-900 font-medium mt-3">
+                  Begrensd op {resultaat.max} psi, het maximum voor {breedte} mm. Kies liever een bredere band.
+                </p>
+              )}
+              <p className="text-sm text-gray-700 mt-3">
+                Velg zonder haak (hookless)? Ga nooit boven {HOOKLESS_MAX} psi (5 bar). Het maximum op je band en velg gaat altijd voor.
+              </p>
+
+              <p className="text-xs text-gray-500 mt-3">
                 Gebaseerd op Silca bandendruk algoritme
               </p>
             </div>

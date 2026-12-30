@@ -1,7 +1,9 @@
+import { paginaOpenGraph } from '@/lib/seo'
 import { getAllPosts, CATEGORIES } from '@/lib/mdx'
 import BlogClient from './BlogClient'
 
 export const metadata = {
+  ...paginaOpenGraph('Alle Fietsreviews & Koopgidsen', 'Onafhankelijke fietsreviews en koopgidsen voor wielrennen, MTB, gravel en e-bike. Getest op eigen ritten.', '/blog/'),
   alternates: { canonical: 'https://www.fietsvoeter.nl/blog/' },
   title: 'Alle Fietsreviews & Koopgidsen',
   description: 'Onafhankelijke fietsreviews en koopgidsen voor wielrennen, MTB, gravel en e-bike. Getest op eigen ritten.',

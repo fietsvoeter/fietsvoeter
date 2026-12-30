@@ -1,23 +1,10 @@
 'use client'
 import { useEffect, useState } from 'react'
 
-interface TocItem {
-  id: string
-  text: string
-  level: number
-}
+import { kopId, type Kop } from '@/lib/koppen'
 
-function toSlug(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim()
-}
-
-export function TableOfContents() {
-  const [items, setItems] = useState<TocItem[]>([])
+export function TableOfContents({ start = [] }: { start?: Kop[] }) {
+  const [items, setItems] = useState<Kop[]>(start)
   const [active, setActive] = useState<string>('')
 
   useEffect(() => {
@@ -26,11 +13,11 @@ export function TableOfContents() {
     
     headings.forEach(h => {
       if (!h.id) {
-        h.id = toSlug(h.textContent || '')
+        h.id = kopId(h.textContent || '')
       }
     })
 
-    const tocItems: TocItem[] = headings
+    const tocItems: Kop[] = headings
       .filter(h => h.id && h.textContent)
       .map(h => ({
         id: h.id,
@@ -38,7 +25,8 @@ export function TableOfContents() {
         level: parseInt(h.tagName[1])
       }))
 
-    setItems(tocItems)
+    // alleen bijwerken als de pagina andere koppen heeft dan de server al toonde
+    setItems(oud => JSON.stringify(oud) === JSON.stringify(tocItems) ? oud : tocItems)
 
     if (tocItems.length === 0) return
 
@@ -58,19 +46,19 @@ export function TableOfContents() {
   if (items.length < 3) return null
 
   return (
-    <nav className="not-prose my-6 rounded-xl border border-gray-200 bg-gray-50 p-5">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
+    <nav aria-label="Inhoud" className="toc not-prose my-6 rounded bg-gray-50 p-5">
+      <p className="mb-3 text-sm font-semibold text-gray-900">
         Inhoud
       </p>
       <ol className="space-y-1.5 list-none m-0 p-0">
-        {items.map(item => (
-          <li key={item.id} style={{ paddingLeft: item.level === 3 ? '1rem' : '0' }}>
+        {items.map((item, i) => (
+          <li key={`${i}-${item.id}`} className={item.level === 3 ? 'hidden pl-4 sm:block' : ''}>
             <a
               href={`#${item.id}`}
               className={`text-sm no-underline transition-colors ${
                 active === item.id
                   ? 'font-semibold text-red-600'
-                  : 'text-gray-600 hover:text-red-600'
+                  : 'text-gray-700 hover:text-red-600'
               }`}
             >
               {item.text}
