@@ -100,13 +100,13 @@ export default async function BlogPostPage({ params }: Props) {
           <article>
             <header className="mb-5">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-xs font-bold uppercase tracking-widest" style={{ color: cat.color }}>
+                <span className="text-sm font-semibold text-brand-red">
                   {cat.label}
                 </span>
                 {post.rating && <Score value={post.rating} />}
                 <span className="text-xs text-gray-500">{post.readingTime}</span>
               </div>
-              <h1 className="font-display font-black leading-tight mb-2">{post.title}</h1>
+              <h1 className="font-bold mb-3">{post.title}</h1>
               <p className="text-xs text-gray-500">
                 Gepubliceerd:{' '}
                 {new Date(post.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}
@@ -125,7 +125,7 @@ export default async function BlogPostPage({ params }: Props) {
                 alt={post.imageAlt || post.title}
                 width={1200}
                 height={630}
-                className="w-full h-auto rounded-md mb-6"
+                className="w-full h-auto rounded-3xl mb-8"
                 loading="eager"
                 decoding="async"
                 style={{ aspectRatio: '1200/630' }}
@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             {post.affiliate && post.affiliate.length > 0 && (
-              <div className="mt-8 p-4 bg-gray-50 rounded border border-gray-200">
+              <div className="mt-10 p-6 bg-gray-50 rounded-3xl">
                 <h3 className="text-base font-bold mb-3 mt-0">Besproken producten op bol.com</h3>
                 <div className="flex flex-col gap-1">
                   {post.affiliate.map(({ product, bolSearch, label }) => (
@@ -151,7 +151,7 @@ export default async function BlogPostPage({ params }: Props) {
           {/* Sidebar → op mobiel ONDER het artikel */}
           <aside className="mt-10 lg:mt-0 space-y-5">
             {related.length > 0 && (
-              <div className="border border-gray-200 rounded p-4">
+              <div className="bg-gray-50 rounded-3xl p-6">
                 <h4 className="font-display font-bold text-base mt-0 mb-3">Meer {cat.label}</h4>
                 <ul className="space-y-2">
                   {related.map(r => (
@@ -168,7 +168,7 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             )}
 
-            <div className="border border-gray-200 rounded p-4">
+            <div className="bg-gray-50 rounded-3xl p-6">
               <h4 className="font-display font-bold text-base mt-0 mb-3">Alle rubrieken</h4>
               <div className="flex flex-wrap gap-2">
                 {Object.entries(CATEGORIES).map(([slug, { label }]) => (
@@ -182,7 +182,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {related.length > 0 && (
-          <section className="mt-10 pt-8 border-t border-gray-200">
+          <section className="mt-16 -mx-4 px-4 md:mx-0 md:px-8 py-10 bg-gray-50 md:rounded-[28px]">
             <h2 className="font-display font-bold text-2xl mb-5">Meer {cat.label} artikelen</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.map(p => <BlogCard key={p.slug} post={p} />)}

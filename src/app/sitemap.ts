@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   const authorPages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/auteur/olav-van-der-wal/`, changeFrequency: 'monthly' as const, priority: 0.3 },
+    { url: `${baseUrl}/auteur/olav/`, changeFrequency: 'monthly' as const, priority: 0.3 },
   ]
 
   const allPosts = await getAllPosts()

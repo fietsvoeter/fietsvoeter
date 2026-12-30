@@ -46,7 +46,7 @@ export function TableOfContents({ start = [] }: { start?: Kop[] }) {
   if (items.length < 3) return null
 
   return (
-    <nav aria-label="Inhoud" className="toc not-prose my-6 rounded bg-gray-50 p-5">
+    <nav aria-label="Inhoud" className="toc not-prose my-6 rounded-2xl bg-gray-50 p-6">
       <p className="mb-3 text-sm font-semibold text-gray-900">
         Inhoud
       </p>

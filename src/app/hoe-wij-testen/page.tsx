@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function HoeWijTestenPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-4">Hoe wij testen</h1>
+      <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Hoe wij testen</h1>
       <p className="text-gray-600 mb-8">
         Eerlijkheid over onze methode is minstens zo belangrijk als de reviews zelf.
         Hier leggen we precies uit hoe we tot onze beoordelingen komen.
@@ -24,7 +24,7 @@ export default function HoeWijTestenPage() {
           <h2 className="text-xl font-bold text-gray-900 mb-3">Eigen rijervaring</h2>
           <p className="text-gray-700">
             Producten die we zelf rijden krijgen altijd een hogere betrouwbaarheidsscore in onze
-            reviews. Olav van der Wal is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.
+            reviews. Olav is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.
           </p>
         </section>
 
@@ -51,7 +51,7 @@ export default function HoeWijTestenPage() {
               ['Voeding', 'Smakelijkheid, verteerbaarheid, koolhydraatsamenstelling, prijs per eenheid'],
               ['Trainers', 'Nauwkeurigheid vermogensmeting, geluid, app-integratie, rijgevoel'],
             ].map(([cat, crit]) => (
-              <div key={cat} className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+              <div key={cat} className="bg-gray-50 rounded-lg p-4 ">
                 <span className="font-semibold text-gray-900">{cat}: </span>
                 <span className="text-gray-600 text-sm">{crit}</span>
               </div>
@@ -77,7 +77,7 @@ export default function HoeWijTestenPage() {
           Vragen over onze aanpak?{' '}
           <Link href="/contact/" className="text-red-600 hover:underline">Neem contact op</Link>
           {' '}of bekijk het profiel van{' '}
-          <Link href="/auteur/olav-van-der-wal/" className="text-red-600 hover:underline">Olav van der Wal</Link>.
+          <Link href="/auteur/olav/" className="text-red-600 hover:underline">Olav</Link>.
         </p>
       </div>
     </div>

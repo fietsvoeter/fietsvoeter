@@ -42,8 +42,10 @@ const nextConfig = {
 
   async redirects() {
     return [
-      { source: '/auteur/olivier-kremer', destination: '/auteur/olav-van-der-wal/', permanent: true },
-      { source: '/auteur/senne-de-jong', destination: '/auteur/olav-van-der-wal/', permanent: true },
+      { source: '/auteur/olav-van-der-wal', destination: '/auteur/olav/', permanent: true },
+      { source: '/images/auteurs/olav-van-der-wal:rest(.*)', destination: '/images/auteurs/olav:rest', permanent: true },
+      { source: '/auteur/olivier-kremer', destination: '/auteur/olav/', permanent: true },
+      { source: '/auteur/senne-de-jong', destination: '/auteur/olav/', permanent: true },
       // ============================================
       // SEO CANNIBALIZATION FIXES - FIETSCOMPUTER
       // ============================================

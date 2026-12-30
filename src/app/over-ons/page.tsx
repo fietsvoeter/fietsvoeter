@@ -4,16 +4,16 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 export const metadata: Metadata = {
-  ...paginaOpenGraph('Over Ons', 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav van der Wal, eigenaar en tester.', '/over-ons/'),
+  ...paginaOpenGraph('Over Ons', 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav, eigenaar en tester.', '/over-ons/'),
   alternates: { canonical: 'https://www.fietsvoeter.nl/over-ons/' },
   title: 'Over Ons',
-  description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav van der Wal, eigenaar en tester.',
+  description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav, eigenaar en tester.',
 }
 
 export default function OverOnsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-4">Over Fietsvoeter.nl</h1>
+      <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Over Fietsvoeter.nl</h1>
 
       <p className="text-gray-700 text-lg mb-6">
         Fietsvoeter.nl is begonnen met een simpele frustratie: de meeste fietsreviews online zijn
@@ -22,7 +22,7 @@ export default function OverOnsPage() {
       </p>
 
       <p className="text-gray-700 mb-8">
-        Achter Fietsvoeter.nl zit Olav van der Wal, die de reviews schrijft vanuit zijn eigen rijervaring. Geen gesponsorde content, geen mooie praatjes voor merken
+        Achter Fietsvoeter.nl zit Olav, die de reviews schrijft vanuit zijn eigen rijervaring. Geen gesponsorde content, geen mooie praatjes voor merken
         die advertentiebudget hebben. Wel eerlijke meningen, vergelijkingen op basis van
         technische data en praktijkervaring, en duidelijke aanbevelingen die je daadwerkelijk
         iets opleveren.
@@ -31,28 +31,28 @@ export default function OverOnsPage() {
       <h2 className="text-2xl font-bold text-gray-900 mb-6">Wie test er?</h2>
 
       <div className="max-w-xl mb-10">
-        <div className="bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
+        <div className="bg-gray-50 rounded-3xl overflow-hidden ">
           <div className="aspect-[4/3] relative overflow-hidden">
             <Image
-              src="/images/auteurs/olav-van-der-wal-breed.webp"
-              alt="Olav van der Wal op de racefiets op een bergweg"
+              src="/images/auteurs/olav-breed.webp"
+              alt="Olav op de racefiets op een bergweg"
               fill
               className="object-cover"
               priority
             />
           </div>
           <div className="p-5">
-            <h3 className="text-xl font-bold text-gray-900 mt-0 mb-1">Olav van der Wal</h3>
+            <h3 className="text-xl font-bold text-gray-900 mt-0 mb-1">Olav</h3>
             <p className="text-red-600 text-sm font-medium mb-3">Eigenaar van Fietsvoeter</p>
             <p className="text-gray-600 text-sm mb-4">
-              Olav van der Wal is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.
+              Olav is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.
             </p>
             <p className="text-sm mb-4">
               <a href="https://www.strava.com/athletes/120294424" target="_blank" rel="noopener noreferrer me" className="text-red-600 hover:underline">Bekijk Olav op Strava</a>
             </p>
             <Link
-              href="/auteur/olav-van-der-wal/"
-              className="inline-block bg-red-600 text-white text-sm font-medium px-4 py-2 rounded whitespace-nowrap hover:bg-red-700 hover:text-white transition-colors"
+              href="/auteur/olav/"
+              className="inline-block bg-red-600 text-white text-sm font-medium px-5 py-2.5 rounded-full whitespace-nowrap hover:bg-red-700 hover:text-white transition-colors"
             >
               Bekijk profiel & artikelen
             </Link>

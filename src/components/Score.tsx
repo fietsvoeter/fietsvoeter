@@ -23,9 +23,8 @@ export function Score({ score, label, value }: ScoreProps) {
         gap: '12px',
         padding: '12px 16px',
         margin: '12px 0',
-        background: '#f8fafc',
-        border: '1px solid #e2e8f0',
-        borderRadius: '6px',
+        background: '#f5f5f7',
+        borderRadius: '16px',
         fontFamily: 'inherit',
       }}
     >

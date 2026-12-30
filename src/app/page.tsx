@@ -8,7 +8,7 @@ import { TopTenSection } from '@/components/TopTenSection'
 
 export const metadata: Metadata = {
   title: `${SITE_NAME} Biedt Eerlijke Fietsreviews & Koopgidsen`,
-  description: `De eerlijkste fietsreviews van Nederland. Onafhankelijk getest. Wielrennen, MTB, gravel en e-bike.`,
+  description: `De eerlijkste fietsreviews van Nederland. Onafhankelijk advies over wielrennen, MTB, gravel en e-bike.`,
   alternates: { canonical: SITE_URL },
 }
 
@@ -17,45 +17,36 @@ export default function HomePage() {
   const recent = posts.slice(0, 6)
   return (
     <>
-      <section className="bg-gray-50 border-b border-gray-200 py-10 md:py-16">
-        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-red mb-3">Wielrennen - MTB - Gravel - E-bike</p>
-            <h1 className="font-display font-black leading-none text-5xl lg:text-6xl mb-4">
-              De eerlijkste<br/>fietsreviews<br/>van <em className="not-italic text-brand-red">Nederland</em>
-            </h1>
-            <p className="text-gray-700 text-lg leading-relaxed mb-6 max-w-md">
-              Onafhankelijk getest op eigen ritten. Eerlijk advies voor elk budget, inclusief actuele bol.com prijzen.
-            </p>
-            <div className="flex gap-3 flex-wrap">
-              <Link href="/blog/" className="bg-brand-red text-white font-semibold px-6 py-3 rounded no-underline whitespace-nowrap border-2 border-brand-red hover:bg-brand-red-dark hover:text-white text-base">Alle reviews</Link>
-              <Link href="/categorie/training/" className="border-2 border-gray-800 text-gray-800 font-semibold px-6 py-3 rounded no-underline whitespace-nowrap hover:bg-gray-100 hover:text-gray-800 text-base">Trainingstips</Link>
-            </div>
-          </div>
-          <figure className="m-0">
-            <Image src="/images/auteurs/olav-van-der-wal-breed.webp" alt="Olav van der Wal op de racefiets op een bergweg"
-              width={1000} height={750} priority sizes="(max-width: 768px) 100vw, 540px" className="w-full rounded aspect-[3/2] object-cover object-top" />
-            <figcaption className="text-sm text-gray-600 mt-2">Olav van der Wal, eigenaar en tester. <Link href="/hoe-wij-testen/" className="underline">Zo testen we</Link></figcaption>
-          </figure>
+      <section className="max-w-6xl mx-auto px-4 pt-14 md:pt-20 text-center">
+        <p className="text-sm md:text-base font-medium text-gray-500 mb-3">Wielrennen, MTB, gravel en e-bike</p>
+        <h1 className="font-bold leading-[1.05] tracking-[-0.03em] text-5xl md:text-7xl mx-auto mb-5">
+          De eerlijkste{' '}<br/>fietsreviews{' '}<br className="md:hidden"/>van <em className="not-italic text-brand-red">Nederland</em>
+        </h1>
+        <p className="text-gray-500 text-lg md:text-xl leading-relaxed mb-8 max-w-xl mx-auto">
+          Op basis van eigen ritten, specificaties en ervaringen van rijders. Eerlijk advies voor elk budget, inclusief actuele bol.com prijzen.
+        </p>
+        <div className="flex gap-3 justify-center flex-wrap mb-12 md:mb-16">
+          <Link href="/blog/" className="druk bg-brand-red text-white font-medium px-7 py-3 rounded-full no-underline whitespace-nowrap hover:bg-brand-red-dark hover:text-white hover:no-underline">Alle reviews</Link>
+          <Link href="/categorie/training/" className="druk bg-gray-200 text-gray-800 font-medium px-7 py-3 rounded-full no-underline whitespace-nowrap hover:bg-gray-100 hover:text-gray-800 hover:no-underline">Trainingstips</Link>
         </div>
+        <figure className="m-0">
+          <Image src="/images/auteurs/olav-breed.webp" alt="Olav op de racefiets op een bergweg"
+            width={1000} height={750} priority sizes="(max-width: 1152px) 100vw, 1120px" className="w-full rounded-[28px] aspect-[4/3] md:aspect-[2/1] object-cover object-[50%_12%]" />
+          <figcaption className="text-sm text-gray-500 mt-4">Olav, eigenaar en tester. <Link href="/hoe-wij-testen/" className="text-brand-red underline">Zo testen we</Link></figcaption>
+        </figure>
       </section>
-      <section className="max-w-6xl mx-auto px-4 py-12">
-        <div className="flex items-center gap-4 mb-6">
-          <h2 className="font-display font-bold text-2xl mt-0">Rubrieken</h2>
-          <div className="flex-1 h-px bg-gray-200"/>
-        </div>
+      <section className="max-w-6xl mx-auto px-4 py-20">
+        <h2 className="font-bold text-3xl md:text-4xl mt-0 mb-6">Rubrieken</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-3">
-          {Object.entries(CATEGORIES).map(([slug,{label,color}])=>(
-            <Link key={slug} href={`/categorie/${slug}/`} className="border border-gray-200 rounded p-3 text-center no-underline hover:border-brand-red transition-colors">
-              <span className="text-sm font-bold uppercase tracking-wide block whitespace-nowrap" style={{color}}>{label}</span>
-            </Link>
+          {Object.entries(CATEGORIES).map(([slug,{label}])=>(
+            <Link key={slug} href={`/categorie/${slug}/`} className="druk bg-gray-50 rounded-2xl px-3 py-5 text-center text-gray-800 font-medium no-underline whitespace-nowrap hover:bg-gray-200 hover:text-gray-800 hover:no-underline">{label}</Link>
           ))}
         </div>
       </section>
-      <section className="max-w-6xl mx-auto px-4 pb-16">
+      <section className="bg-gray-50"><div className="max-w-6xl mx-auto px-4 py-20">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="font-display font-bold text-2xl mt-0">Laatste artikelen</h2>
-          <Link href="/blog/" className="text-sm text-brand-red font-medium no-underline hover:underline">Alle {posts.length} artikelen</Link>
+          <h2 className="font-bold text-3xl md:text-4xl mt-0">Laatste artikelen</h2>
+          <Link href="/blog/" className="text-sm text-brand-red font-medium whitespace-nowrap no-underline hover:underline">Alle {posts.length} artikelen</Link>
         </div>
         {recent.length > 0 ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{recent.map(post=><BlogCard key={post.slug} post={post}/>)}</div>
@@ -65,7 +56,7 @@ export default function HomePage() {
             <p className="text-sm">Voeg MDX-bestanden toe aan <code>/content/blog/</code></p>
           </div>
         )}
-      </section>
+      </div></section>
       <TopTenSection />
     </>
   )

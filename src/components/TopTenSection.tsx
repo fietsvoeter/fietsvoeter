@@ -73,10 +73,10 @@ const topItems: TopItem[] = [
 
 export function TopTenSection() {
   return (
-    <section className="py-12 bg-gray-50">
+    <section className="py-20 bg-white">
       <div className="max-w-6xl mx-auto px-4">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 mt-0 mb-1">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-0 mb-2">
             Meest gelezen
           </h2>
           <p className="text-gray-600">
@@ -91,7 +91,7 @@ export function TopTenSection() {
               href={`/blog/${item.slug}`}
               className="flex items-center gap-4 py-4 border-b border-gray-200 group hover:no-underline"
             >
-              <span className="font-display text-3xl font-black text-[#E2001A] w-9 tabular-nums">
+              <span className="text-2xl font-semibold text-gray-500 w-9 tabular-nums">
                 {item.rank}
               </span>
               <div className="flex-1">

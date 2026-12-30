@@ -93,7 +93,7 @@ export function Score({ score, label, value }: {
   const pct = Math.round((safe / 10) * 100)
   const color = '#111827'
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', margin: '12px 0', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', margin: '12px 0', background: '#f5f5f7', borderRadius: '16px' }}>
       <div style={{ flexShrink: 0, width: '52px', height: '52px', borderRadius: '50%', background: color, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
         <span style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1 }}>{safe.toFixed(1).replace('.', ',')}</span>
         <span style={{ fontSize: '12px', lineHeight: 1 }}>/10</span>
@@ -133,7 +133,7 @@ export function CompareTable({ headers, rows, scoreCol }: {
 export function RelatedLinks({ pairs }: { pairs?: { slug: string; label: string }[] }) {
   if (!Array.isArray(pairs)) return null
   return (
-    <div className="bg-gray-50 rounded p-4 text-sm my-7">
+    <div className="bg-gray-50 rounded-2xl p-5 my-7">
       <strong>Lees ook:</strong>{' '}
       {pairs.map(({ slug, label }, i) => (
         <span key={slug}>{i > 0 && ' · '}
@@ -151,7 +151,7 @@ export function PostImage({ src, alt, caption, width = 1200, height = 630 }: {
   return (
     <figure className="my-7">
       <img src={src} alt={alt || ''} width={width} height={height}
-        loading="lazy" decoding="async" className="w-full h-auto rounded-md"
+        loading="lazy" decoding="async" className="w-full h-auto rounded-2xl"
         style={{ aspectRatio: `${width}/${height}` }} />
       {caption && <figcaption className="text-xs text-gray-500 mt-2">{caption}</figcaption>}
     </figure>

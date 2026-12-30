@@ -39,17 +39,17 @@ export default async function CategoryPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
       {/* Header banner */}
-      <div className="border-b-4 py-10" style={{ borderColor: cat.color, background: `${cat.color}10` }}>
+      <div className="pt-10 pb-12">
         <div className="max-w-6xl mx-auto px-4">
           <nav className="text-xs text-gray-500 mb-4">
             <a href="/" className="hover:underline">Home</a>
             <span className="mx-1">›</span>
             <span>{cat.label}</span>
           </nav>
-          <h1 className="font-display font-black text-5xl mb-3" style={{ color: cat.color }}>
+          <h1 className="font-bold text-5xl md:text-6xl mb-4">
             {cat.label}
           </h1>
-          <p className="text-gray-600 max-w-2xl text-base leading-relaxed">{inlineMd(cat.intro)}</p>
+          <p className="text-gray-500 max-w-3xl text-lg leading-relaxed">{inlineMd(cat.intro)}</p>
           <p className="text-sm text-gray-500 mt-4">
             {posts.length} artikel{posts.length !== 1 ? 'en' : ''}
           </p>
@@ -57,7 +57,7 @@ export default async function CategoryPage({ params }: Props) {
       </div>
 
       {/* Blog grid */}
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="bg-gray-50"><div className="max-w-6xl mx-auto px-4 py-16">
         {posts.length > 0 ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {posts.map(post => <BlogCard key={post.slug} post={post} />)}
@@ -68,11 +68,11 @@ export default async function CategoryPage({ params }: Props) {
             <p className="text-sm">Binnenkort beschikbaar — kom snel terug!</p>
           </div>
         )}
-      </div>
+      </div></div>
 
       {/* SEO footer tekst — oriënterend, geen overlap met pillar blogs */}
       {cat.footer && (
-        <div className="border-t border-gray-100 bg-gray-50">
+        <div className="bg-white">
           <div className="max-w-6xl mx-auto px-4 py-8">
             <p className="text-sm text-gray-500 max-w-3xl leading-relaxed">{inlineMd(cat.footer)}</p>
             {cat.pillars && cat.pillars.length > 0 && (

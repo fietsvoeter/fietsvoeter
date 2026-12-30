@@ -87,7 +87,7 @@ export function BandendruKCalculator() {
   const drukKleur = (psi: number) => {
     if (psi < 75) return '#16a34a'
     if (psi < 95) return '#2563eb'
-    if (psi < 110) return '#d97706'
+    if (psi < 110) return '#b45309'
     return '#dc2626'
   }
 

@@ -25,13 +25,27 @@ export function schemaBreadcrumb(items: { name: string; url: string }[]) {
 }
 
 const AUTHORS: Record<string, string> = {
-  'olav-van-der-wal': 'Olav van der Wal',
+  'olav': 'Olav',
+}
+
+// Auteurspagina: maakt duidelijk wie Olav is en bij welke site hij hoort.
+export function schemaAuteurspagina(slug: string, naam: string, foto: string) {
+  const url = `${SITE_URL}/auteur/${slug}/`
+  return {
+    '@context': 'https://schema.org', '@type': 'ProfilePage', url, inLanguage: 'nl-NL',
+    mainEntity: {
+      '@type': 'Person', '@id': `${url}#persoon`, name: naam, url, image: `${SITE_URL}${foto}`,
+      jobTitle: 'Eigenaar en tester',
+      worksFor: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      sameAs: ['https://www.strava.com/athletes/120294424'],
+    },
+  }
 }
 
 function schemaAuthor(post: Post) {
   const name = AUTHORS[post.author]
   return name
-    ? { '@type': 'Person', name, url: `${SITE_URL}/auteur/${post.author}/`, sameAs: ['https://www.strava.com/athletes/120294424'] }
+    ? { '@type': 'Person', '@id': `${SITE_URL}/auteur/${post.author}/#persoon`, name, url: `${SITE_URL}/auteur/${post.author}/`, sameAs: ['https://www.strava.com/athletes/120294424'] }
     : { '@type': 'Organization', name: SITE_NAME, url: SITE_URL }
 }
 

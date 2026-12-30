@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import CookieConsent from '@/components/CookieConsent'
-import { Barlow, Barlow_Condensed } from 'next/font/google'
+import { Barlow_Condensed } from 'next/font/google'
 import '../styles/globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
@@ -9,17 +9,9 @@ import { SITE_URL, SITE_NAME } from '@/lib/mdx'
 
 const GA_ID = 'G-6MTGD8V0JL'
 
-const barlow = Barlow({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-barlow',
-  display: 'swap',
-  preload: true,
-})
-
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['600', '700', '900'],
+  weight: ['900'],
   variable: '--font-barlow-condensed',
   display: 'swap',
   preload: true,
@@ -72,7 +64,7 @@ export const metadata: Metadata = {
     shortcut: '/favicon-32.png',
   },
   manifest: '/manifest.json',
-  other: { 'theme-color': '#E2001A' },
+  other: { 'theme-color': '#ffffff' },
   verification: { google: "N_D_e6LAzOe2VMtZaVbu_d6B7GpKeiQuByjGOVFSLVo" },
 }
 
@@ -81,7 +73,7 @@ const BOL_PARTNERLINK = `(function(){function f(e){var a=e.target&&e.target.clos
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang="nl" className={barlowCondensed.variable}>
       <head>
         <link rel="preconnect" href="https://partner.bol.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

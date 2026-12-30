@@ -7,22 +7,26 @@
   --red: #E2001A;
   --red-dark: #B50015;
   --bol-blue: #0000A4;
+  --ink: #1d1d1f;
+  --ink-2: #6b6b70;
+  --vlak: #f5f5f7;
+  --lijn: rgb(0 0 0 / 0.1);
+  --systeem: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --soepel: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { font-family: var(--font-barlow); color: #222; background: #fff; -webkit-font-smoothing: antialiased; }
-  h1,h2,h3,h4,h5,h6 { font-family: var(--font-barlow-condensed); font-weight: 700; line-height: 1.2; color: #111; text-wrap: balance; scroll-margin-top: 72px; }
-  h1 { font-size: clamp(22px, 5vw, 42px); font-weight: 900; }
-  h2 { font-size: clamp(18px, 3.5vw, 30px); margin-top: 2rem; }
-  h3 { font-size: clamp(16px, 2.5vw, 22px); margin-top: 1.5rem; }
-  p { line-height: 1.75; }
+  body { font-family: var(--systeem); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3,h4,h5,h6 { font-family: var(--systeem); font-weight: 600; line-height: 1.2; color: var(--ink); text-wrap: balance; scroll-margin-top: 72px; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.022em; }
+  h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.15; letter-spacing: -0.018em; margin-top: 2.5rem; }
+  h3 { font-size: clamp(1.15rem, 2.5vw, 1.375rem); letter-spacing: -0.012em; margin-top: 1.75rem; }
+  p { line-height: 1.6; }
   a { color: var(--red); text-decoration: none; }
   a:hover { text-decoration: underline; color: var(--red-dark); }
   :focus-visible { outline: 3px solid #0055A5; outline-offset: 2px; }
-  footer :focus-visible { outline-color: #fff; }
-  footer.site-footer a:hover { color: #fff; }
-  img { max-width: 100%; height: auto; border-radius: 6px; display: block; }
+  img { max-width: 100%; height: auto; border-radius: 16px; display: block; }
 }
 
 @layer components {
@@ -36,11 +40,11 @@
     color: white !important;
     font-weight: 600;
     padding: 13px 20px;
-    border-radius: 4px;
+    border-radius: 980px;
     text-decoration: none !important;
     margin: 12px 0;
-    transition: background-color 0.15s;
-    font-size: 15px;
+    transition: background-color 0.2s, transform 0.25s var(--soepel);
+    font-size: 16px;
     width: 100%;
     max-width: 460px;
     justify-content: center;
@@ -70,24 +74,23 @@
 
   /* === Geo block === */
   .geo-block {
-    background: #f9fafb;
+    background: var(--vlak);
     padding: 14px 18px;
     margin: 24px 0;
     font-size: 15px;
-    border-radius: 6px;
+    border-radius: 16px;
     line-height: 1.6;
   }
 
   /* === Expert quote === */
   .expert-quote {
     border: 0;
-    border-top: 3px solid var(--red);
-    margin: 32px 0;
-    padding: 18px 0 0;
+    margin: 40px 0;
+    padding: 0;
     font-style: normal;
   }
   /* het aanhalingsteken hangt buiten de tekst, zodat elke regel op dezelfde lijn begint */
-  .expert-quote p { font-weight: 500; color: #222; margin: 0 0 8px; text-indent: -0.42em; padding-left: 0.42em; }
+  .expert-quote p { font-size: 1.3em; line-height: 1.4; letter-spacing: -0.01em; font-weight: 600; color: var(--ink); margin: 0 0 8px; text-indent: -0.42em; padding-left: 0.42em; }
   .expert-quote p::before, .expert-quote p::after { content: none !important; }
   .expert-quote footer { font-size: 14px; color: #4b5563; padding-left: 0.42em; }
 
@@ -106,13 +109,13 @@
   /* === Categorie pill === */
   .cat-pill {
     display: inline-block;
-    background: #f0f0f0;
-    color: #555;
+    background: #e8e8ed;
+    color: var(--ink);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     padding: 6px 14px;
     border-radius: 99px;
-    border: 1px solid #e0e0e0;
+    border: 0;
     text-decoration: none;
     transition: background-color 0.15s, color 0.15s;
     white-space: nowrap;
@@ -151,23 +154,22 @@
     font-variant-numeric: tabular-nums;
   }
   .compare-table th {
-    background: #111827;
-    color: white;
+    background: transparent;
+    color: var(--ink-2);
+    border-bottom: 1px solid #c7c7cc;
     padding: 10px 12px;
     text-align: left;
     font-weight: 600;
     white-space: nowrap;
     font-size: 14px;
   }
-  .compare-table tr:nth-child(even) { background: #f9f9f9; }
+  .compare-table tr:nth-child(even) { background: transparent; }
   .compare-table tbody tr:first-child td { font-weight: 600; }
   .compare-table td { padding: 10px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
 
   /* === Prose === */
   .prose-fietsvoeter { max-width: none; }
-  .prose-fietsvoeter h1,
-  .prose-fietsvoeter h2,
-  .prose-fietsvoeter h3 { font-family: var(--font-barlow-condensed); }
+  .prose-fietsvoeter > p, .prose-fietsvoeter > ul, .prose-fietsvoeter > ol, .prose-fietsvoeter > h2, .prose-fietsvoeter > h3, .prose-fietsvoeter > blockquote { max-width: 66ch; }
   .prose-fietsvoeter a { color: var(--red); }
   .prose-fietsvoeter figure { margin: 28px 0; }
   .prose-fietsvoeter figcaption { font-size: 14px; color: #4b5563; margin-top: 8px; font-style: normal; }
@@ -176,7 +178,8 @@
 }
 
 @layer utilities {
-  .font-display { font-family: var(--font-barlow-condensed); }
+  .merk { font-family: var(--font-barlow-condensed); letter-spacing: -0.01em; }
+  .font-display { font-family: var(--systeem); }
   .text-brand-red { color: var(--red); }
   .bg-brand-red { background-color: var(--red); }
   .border-brand-red { border-color: var(--red); }
@@ -202,7 +205,24 @@
   .site-footer li a, .site-footer li button, .toc a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 
+/* === Aanraking en materiaal, naar de apple-design-skill van Emil Kowalski (MIT) === */
+.druk { transition: transform 0.25s var(--soepel), background-color 0.2s, color 0.2s; }
+.druk:active, .bol-btn:active, .cat-pill:active { transform: scale(0.97); transition-duration: 0.1s; }
+.balk { background: rgb(255 255 255 / 0.78); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.menu { position: absolute; left: 0; right: 0; top: 100%; background: #fff; box-shadow: 0 24px 40px -20px rgb(0 0 0 / 0.18); display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.35s var(--soepel), opacity 0.2s, visibility 0s 0.35s; }
+.menu[data-open='true'] { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.35s var(--soepel), opacity 0.25s, visibility 0s; }
+.menu > div { overflow: hidden; }
+.kaart { background: #fff; border-radius: 20px; overflow: hidden; transition: transform 0.4s var(--soepel), box-shadow 0.4s var(--soepel); }
+.kaart img { border-radius: 0; }
+@media (hover: hover) { .group:hover .kaart { transform: scale(1.012); box-shadow: 0 8px 30px rgb(0 0 0 / 0.1); } }
+.group:active .kaart { transform: scale(0.985); transition-duration: 0.12s; }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .balk { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid #1d1d1f; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .kaart, .druk, .bol-btn, .cat-pill { transform: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
