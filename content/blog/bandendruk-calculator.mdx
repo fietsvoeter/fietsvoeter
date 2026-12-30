@@ -1,8 +1,8 @@
 ---
-title: "Bandendruk calculator racefiets 2027: bereken je optimale druk"
+title: "Bandendruk calculator voor je racefiets"
 slug: "bandendruk-calculator"
 date: "2024-07-20"
-lastmod: "2026-05-03"
+lastmod: "2026-12-31"
 category: "wielrennen"
 author: "olav"
 contentType: "guide"
@@ -11,114 +11,135 @@ keywords:
  - "optimale bandendruk wielrennen berekenen"
  - "hoeveel bar racefiets band"
  - "bandendruk tabel 25mm 28mm"
-metaTitle: "Bandendruk Calculator Racefiets 2027: Bereken je Druk"
-metaDescription: "Bereken direct je optimale bandendruk op basis van gewicht, bandmaat en ondergrond. Gratis calculator voor wielrenners met uitleg en druk-tabellen."
+metaTitle: "Bandendruk Calculator Racefiets: Bereken in Bar 2027"
+metaDescription: "Bereken de bandendruk voor je racefiets in bar op basis van gewicht, bandbreedte en wegdek. Met tabel per gewicht en de grens voor hookless velgen."
 featuredImage: "/images/bandendruk-calculator-header.png"
-imageAlt: "Bandendruk calculator racefiets 2027 — optimale PSI berekenen wielrennen Fietsvoeter.nl"
-featuredImageAlt: "Bandendruk calculator racefiets 2027 — optimale PSI berekenen wielrennen Fietsvoeter.nl"
-excerpt: "De juiste bandendruk geeft minder rolweerstand, meer grip en minder lekke banden. Bereken hier je optimale druk in 30 seconden."
-affiliate:
- - product: "Topeak digitale bandenpomp met manometer"
-   bolSearch: "Topeak digitale bandenpomp manometer racefiets"
-   label: "Digitale bandenpomp"
- - product: "Lezyne digitale bandendruk meter fiets"
-   bolSearch: "Lezyne digitale bandendruk meter fiets nauwkeurig"
-   label: "Digitale drukmeter"
+imageAlt: "Bandendruk calculator voor je racefiets"
+featuredImageAlt: "Bandendruk calculator voor je racefiets"
+excerpt: "Vul je gewicht en bandbreedte in en je krijgt een startdruk in bar voor je voor- en achterband."
 schema: "article"
 published: true
 robots: "index, follow"
 ---
 
-<Disclaimer />
-<UpdateBadge date="april 2026" changes="Calculator bijgewerkt met tubeless aanbevelingen en kasseien-correctie 2026." />
+import { BolBtn } from '@/components/BolBtn'
+import { GeoBlock } from '@/components/GeoBlock'
+import { CompareTable } from '@/components/CompareTable'
+import { ExpertQuote } from '@/components/ExpertQuote'
+import { FAQ } from '@/components/FAQ'
+import { RelatedLinks } from '@/components/RelatedLinks'
+import { TableOfContents } from '@/components/TableOfContents'
 
-De juiste bandendruk is de goedkoopste prestatieverbetering die een wielrenner kan doen. Toch rijdt de grote meerderheid op te hoge druk, een misvatting die stamt uit de jaren negentig toen smalle 23mm banden de norm waren en hoge druk daadwerkelijk nodig was. Op moderne 25mm en 28mm banden geeft een lagere druk lagere rolweerstand op realistisch asfalt, meer comfort en betere grip. Gebruik de calculator hieronder om je optimale druk in 30 seconden te berekenen.
+**Transparantie:** koop je via een bol.com-link op deze pagina, dan krijgt Fietsvoeter een kleine commissie, zonder extra kosten voor jou. [Meer info](/affiliate-disclosure/).
+
+<UpdateBadge date="december 2026" changes="Calculator opnieuw afgesteld: lagere druk, kleiner verschil tussen voor en achter en alles in bar." />
+
+Weeg je 75 kg en rijd je op 28 mm banden met een binnenband? Begin dan met ongeveer **4,9 bar voor en 5,3 bar achter**. Vul hieronder je eigen gegevens in. Ga nooit boven het maximum op je band of velg.
 
 <TableOfContents />
 
 <BandendruKCalculator />
 
-## Hoe werkt de berekening?
+**Aangepast in december 2026:** de calculator gaf eerder een te hoge druk achter en een te groot verschil tussen voor en achter. Dat is verbeterd. Je krijgt nu ook eerst de waarde in bar.
 
-De calculator gebruikt het algoritme van Silca, de meest gebruikte en wetenschappelijk onderbouwde methode voor optimale bandendruk. De formule houdt rekening met:
+## Tabel per gewicht
 
-**Rijdergewicht + fietsgewicht** bepaalt de totale belasting op de banden. Het achterwiel draagt 60% van het totaalgewicht, het voorwiel 40%. Dit verklaart waarom het achterband altijd iets meer druk heeft dan het voorwiel.
+Alle waarden zijn voor / achter in bar, met binnenband, op normaal asfalt en met een fiets van 8 kg.
 
-**Bandmaat (breedte)** heeft een inverse relatie met optimale druk. Een bredere band heeft bij lagere druk hetzelfde contactoppervlak als een smallere band bij hogere druk. De overgang van 25mm naar 28mm geeft typisch 8-12 psi lagere optimale druk.
+<CompareTable
+ headers={["Jouw gewicht", "25 mm", "28 mm", "30 mm", "32 mm"]}
+ rows={[
+ ["55 kg", "4,5 / 4,9", "3,7 / 4,0", "3,3 / 3,6", "3,0 / 3,2"],
+ ["65 kg", "5,2 / 5,7", "4,3 / 4,7", "3,8 / 4,1", "3,4 / 3,7"],
+ ["75 kg", "5,9 / 6,4", "4,9 / 5,3", "4,3 / 4,7", "3,9 / 4,2"],
+ ["85 kg", "6,6 / 7,2", "5,4 / 5,9", "4,9 / 5,0", "4,3 / 4,8"],
+ ["95 kg", "7,4 / 7,5", "6,1 / 6,5", "5,0 / 5,0", "4,8 / 5,0"],
+ ]}
+ scoreCol={-1}
+/>
 
-**Ondergrond** past de basisdruk aan. Op kasseien en ongelijk asfalt verlaag je de druk om de band zijn werk te laten doen, het absorberen van schokken door vervorming in plaats van stuiteren. Op glad asfalt rij je dichter bij de maximale aanbevolen druk.
-
-**Bovengrens:** de calculator geeft nooit meer dan 116 psi bij 23 mm, 109 psi bij 25 mm, 94 psi bij 28 mm en 73 psi bij 30 en 32 mm. Bij een velg zonder haak (hookless) geldt 73 psi (5 bar) als grens. Staat er op je band of velg een lager maximum? Houd dan dat aan.
-
-**Tubeless correctie:** bij tubeless banden geldt de berekening minus 10-15 psi ten opzichte van clincher. Zonder pinch-flat risico kun je significant lager rijden.
+Staat er op je band een hoger minimum of lager maximum? Dan gaat dat altijd voor.
 
 <PostImage
  src="/images/bandendruk-calculator-header.png"
- alt="Bandendruk calculator racefiets 2027 - optimale PSI berekenen wielrennen Fietsvoeter.nl"
- caption="De juiste bandendruk berekenen: gewicht + bandmaat + ondergrond = optimale druk."
+ alt="Bandendruk berekenen voor je racefiets, calculator van Fietsvoeter.nl"
+ caption="Een goede druk kost niets en scheelt veel."
 />
 
-<GeoBlock region="Nederland" text="Op Nederlandse wegen - overwegend goed asfalt maar met kasseien in steden en ongelijke wegdekken buiten bebouwde kom - adviseren wij de 'normaal asfalt' instelling als startpunt. Verlaag 5-8 psi extra in steden met veel kasseien." />
+## Zo rekent de calculator
 
-## Referentietabel: druk per gewicht en bandmaat
+- **Gewicht:** jij en je fiets samen. Tel kleding en bidons mee.
+- **Verdeling:** 48 procent voor en 52 procent achter. Die verdeling gebruikt [Silca voor racefietsen](https://silca.gorgias.help/en-US/tire-pressure-calculator-265525).
+- **Bandbreedte:** hoe breder je band, hoe minder druk je nodig hebt.
+- **Wegdek:** op ruw asfalt gaat er iets af, op kasseien meer.
+- **Tubeless:** 0,3 bar lager.
+- **Grens:** nooit hoger dan het maximum dat Continental geeft voor de [GP5000 S TR](https://www.bike-components.de/en/Continental/Grand-Prix-5000-S-Tubeless-Ready-28-Folding-Tyre-p84853).
 
-Voor wielrenners die snel een referentie willen zonder de calculator:
+Bekende calculators geven niet allemaal hetzelfde. Slowtwitch [vergeleken er een paar](https://www.slowtwitch.com/cycling/tire-pressure-calculator-wars/) en vond duidelijke verschillen. Sommige komen lager uit dan wij, zeker voor tubeless banden op brede velgen. Zie de uitkomst dus als **startpunt**, niet als wet.
 
-<PostImage
- src="/images/bandendruk-tabel.png"
- alt="Bandendruk per gewicht - Bandendruk calculator racefiets, overzicht van Fietsvoeter.nl"
- caption="Bandendruk in psi voor het achterwiel, per rijdersgewicht en bandmaat. Berekend met de calculator hierboven: fiets van 8 kg, normaal asfalt, met binnenband."
-/>
+## Zo vind je jouw perfecte druk
 
-## Waarom te hoge druk slecht is
+1. Begin met de waarde uit de calculator.
+2. Rijd een bekend rondje.
+3. Stuitert je fiets of voel je elk steentje? Haal er 0,2 bar af.
+4. Zwabbert de band in bochten of raak je de velg? Doe er 0,2 bar bij.
+5. Schrijf je beste druk op.
 
-De meeste wielrenners rijden 10-20 psi te hoog. De gevolgen zijn meetbaar:
+## Waarom te hard niet sneller is
 
-**Hogere rolweerstand op realistisch asfalt.** Een te harde band stuit op wegoneffenheden in plaats van er overheen te rollen. Het energieverlies door dit stuiteren is groter dan het energieverlies door een licht lagere druk. Op laboratorium-glad asfalt wint hoge druk, op echt wegdek verliest het.
+Een heel harde band stuitert over oneffen asfalt. Dat kost snelheid en maakt je moe. Je hebt ook minder grip. Alleen op spiegelglad wegdek is hoge druk een voordeel.
 
-**Minder grip.** Een te harde band heeft een smaller contactvlak dan optimaal. In bochten en bij remmen heb je minder rubber op de weg, minder grip als gevolg.
-
-**Meer kans op lekke band.** Pinch flats, waarbij de band dubbelvouwt op een scherpe rand en de binnenband doorsteekt, gebeuren bij te hoge druk vaker, niet minder. Een iets lagere druk laat de band meeveren in plaats van terugstuiteren.
-
-**Meer vermoeidheid.** Hogere vibraties bij hoge druk worden door je handen, armen en schouders geabsorbeerd. Op langere ritten geeft dit meetbaar meer vermoeidheid en minder gevoel in de handen.
-
-<BolBtn search="Topeak digitale bandenpomp manometer racefiets nauwkeurig" label="Digitale bandenpomp" />
-
-## Wanneer pas je je bandendruk aan?
-
-**Bij regenval:** verlaag 8-12 psi voor meer contactoppervlak en natte grip. Dit is de snelste gratis grip-verbetering die er bestaat. Zie onze [beste regenband gids](/blog/beste-regenband-wielrennen/) voor banden die het beste presteren bij lage druk in de regen.
-
-**Bij kasseien of grindwegen:** verlaag 10-15 psi. De band absorbeert schokken dan door vervorming, comfortabeler én sneller dan stuiteren.
-
-**Bij tubeless:** rij 10-15 psi lager dan de calculatorwaarde voor clincher. Geen pinch flat risico betekent vrijheid om lager te rijden. Lees onze [tubeless vs clincher vergelijking](/blog/tubeless-vs-clincher/) voor de volledige uitleg.
-
-**Bij temperatuurverschil:** bij 10 graden temperatuurverschil verandert de bandendruk met circa 1-2 psi. In de winter controleer je druk dus vaker, een koude band heeft minder druk dan je 's zomers hebt ingepompt.
-
-<BolBtn search="Lezyne digitale bandendruk meter fiets nauwkeurig meten" label="Digitale drukmeter" />
-
-## De juiste pomp kiezen
-
-Een goede manometer is net zo belangrijk als de juiste druk kennen. Een analoge pomp met manometer heeft een afwijking van 5-10%, bij 90 psi is dat 4,5-9 psi fout. Een digitale manometer meet op 0,5 psi nauwkeurig.
-
-Voor tubeless gebruik je een pomp met grote luchtkamer (boosterpomp) voor de initiële montage, een gewone fietspomp heeft te weinig luchtvolume om de band in één keer op de velg te laten springen. Daarna is een gewone pomp voldoende voor het bijpompen.
-
-Controleer je bandendruk voor elke rit van meer dan 60 km. Combineer dit met de juiste band, zie onze [continental gp5000 review](/blog/continental-gp5000-review/) voor de beste tubeless-ready opties. Banden verliezen per dag 1-3 psi door permeatie, na een week is de druk significant lager dan je hebt ingepompt.
+Te zacht is ook niet goed. De band kan dan tegen de velg slaan. Met een binnenband krijg je een **stootlek**: twee gaatjes naast elkaar. Dat komt dus door te weinig lucht, niet door te veel.
 
 <ExpertQuote
- quote="Ik rijd op 84 psi voor en 90 psi achter op mijn 28mm GP5000 banden bij 75 kg totaalgewicht. Vrijwel elke wielrenner die ik op de weg spreek rijdt te hoog - 105, 110 psi. Ze zijn verbaasd als ik vertel dat ze daarmee langzamer rijden dan nodig."
+ quote="Vrijwel elke wielrenner die ik op de weg spreek, rijdt met te harde banden. Ze zijn verbaasd als ik vertel dat ze daarmee langzamer rijden dan nodig."
  name="[Olav](/auteur/olav/)"
  role="Eigenaar van Fietsvoeter"
 />
 
+## Hookless velg? Maximaal 5 bar
+
+Heeft je velg geen haakrand, dan is het maximum voor een racefiets [5 bar](https://www.schwalbe.com/nl/service/techniek-faq/hookless/), ook als er meer op je band staat. Gebruik alleen banden die jouw velgmerk goedkeurt. Kom je in de tabel boven 5 bar uit, kies dan een bredere band of een velg met haak.
+
+## Wanneer pas je de druk aan?
+
+<CompareTable
+ headers={["Situatie", "Aanpassing"]}
+ rows={[
+ ["Regen", "0,2 tot 0,3 bar eraf"],
+ ["Slecht asfalt of klinkers", "0,2 tot 0,4 bar eraf"],
+ ["Kasseien", "0,5 bar of meer eraf, met brede band"],
+ ["Zware tassen", "0,2 tot 0,5 bar erbij, vooral achter"],
+ ["Grote kou na oppompen binnen", "Controleer buiten, de druk zakt"],
+ ]}
+ scoreCol={-1}
+/>
+
+## Hoe vaak pomp je?
+
+Controleer voor elke rit, of minstens elke week. Een latex binnenband loopt in een dag al merkbaar leeg. Butyl houdt langer lucht vast.
+
+Een [pomp met drukmeter](/blog/beste-fietspomp-racefiets/) is genoeg. Meters wijken onderling iets af, dus gebruik steeds dezelfde.
+
+<BolBtn search="digitale bandenspanningsmeter fiets presta" label="Digitale drukmeter" />
+
+Voor gravel, MTB en stadsfiets staan tabellen in [bandenspanning voor je fiets](/blog/fietsbanden-druk-racefiets/).
+
 <FAQ items={[
- {question: "Wat is de optimale bandendruk voor een racefiets van 70 kg?", answer: "Bij 70 kg rijder op 25mm banden: circa 88-92 psi voor, 92-96 psi achter op normaal asfalt. Bij 28mm banden: 80-84 psi voor, 84-88 psi achter. Gebruik de calculator boven voor je exacte situatie."},
- {question: "Mag ik altijd op de maximale druk rijden die op de band staat?", answer: "Nee — de maximale druk op de zijwand is de veiligheidsgrens, niet de optimale rijdruk. Optimale druk ligt voor de meeste wielrenners 15-25 psi onder de maximale druk op de band."},
- {question: "Hoeveel druk verschil mag er zijn tussen voor en achter?", answer: "Typisch 4-8 psi — het achterwiel draagt meer gewicht (60%) dus heeft meer druk nodig. Meer dan 10 psi verschil is zelden nodig en kan het rijgedrag onbalanceren."},
- {question: "Hoe vaak moet ik mijn bandendruk controleren?", answer: "Ideaal voor elke lange rit. Minimaal wekelijks bij regelmatig gebruik. Banden verliezen 1-3 psi per dag door permeatie — na een week kan de druk 7-20 psi lager zijn dan ingesteld."},
- {question: "Is de bandendruk anders bij tubeless?", answer: "Ja — rij 10-15 psi lager dan de calculatorwaarde voor clincher. Zonder pinch flat risico kun je veilig lager rijden, wat op realistisch asfalt lagere rolweerstand en meer comfort geeft."}
+ {question: "Hoeveel bar in een racefietsband van 28 mm?", answer: "Bij 75 kg ongeveer 4,9 bar voor en 5,3 bar achter met een binnenband. Tubeless begin je 0,3 bar lager."},
+ {question: "Mag ik het maximum van de band gebruiken?", answer: "Dat mag, maar het is meestal te hard. Het maximum is een veiligheidsgrens en geen advies."},
+ {question: "Moet de achterband harder zijn?", answer: "Ja, een beetje. Vaak is 0,3 tot 0,5 bar meer genoeg, omdat er achter meer gewicht op rust."},
+ {question: "Hoeveel psi is 1 bar?", answer: "1 bar is 14,5 psi. Een druk van 5 bar is dus ongeveer 73 psi."},
+ {question: "Rijd ik tubeless altijd lager?", answer: "Meestal ongeveer 0,3 bar. Ga niet onder het minimum van je band."}
 ]} />
 
-Lees ook: [Beste fietsendrager auto: top 5 getest op stabiliteit](/blog/beste-fietsendrager-auto/)
+## Bronnen
+
+- [Silca: gewichtsverdeling in de calculator](https://silca.gorgias.help/en-US/tire-pressure-calculator-265525)
+- [Slowtwitch: calculators vergeleken](https://www.slowtwitch.com/cycling/tire-pressure-calculator-wars/)
+- [BikeRadar: bandendruk voor de racefiets](https://www.bikeradar.com/advice/workshop/road-bike-tyre-pressure/)
+- [Schwalbe: hookless velgen en maximale druk](https://www.schwalbe.com/nl/service/techniek-faq/hookless/)
+- [Bike-Components: maximale druk GP5000 S TR](https://www.bike-components.de/en/Continental/Grand-Prix-5000-S-Tubeless-Ready-28-Folding-Tyre-p84853)
 
 <div className="mt-10 pt-8 border-t border-gray-100 not-prose">
  <div className="flex items-center gap-4">
