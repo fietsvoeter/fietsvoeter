@@ -64,7 +64,7 @@ export default async function AuteurPage(
       {/* Hero */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
         <div className="md:col-span-1">
-          <div className="aspect-[3/4] relative rounded-xl overflow-hidden">
+          <div className="aspect-[3/4] relative rounded-3xl overflow-hidden">
             <Image
               src={auteur.foto}
               alt={auteur.fotoAlt}
@@ -95,7 +95,7 @@ export default async function AuteurPage(
       </div>
 
       {/* Methodologie link */}
-      <div className="bg-gray-50 border border-gray-100 rounded-xl p-5 mb-10">
+      <div className="bg-gray-50  rounded-3xl p-5 mb-10">
         <p className="text-gray-700 text-sm">
           <strong className="text-gray-900">
             Hoe beoordeelt {auteur.voornaam} producten?
@@ -123,7 +123,7 @@ export default async function AuteurPage(
               <Link
                 key={slug2}
                 href={`/blog/${slug2}/`}
-                className="block p-4 bg-white border border-gray-100 rounded-xl hover:border-gray-200 hover:shadow-sm transition-all"
+                className="block p-4 bg-white  rounded-3xl hover:border-gray-200 hover:shadow-sm transition-all"
               >
                 <span className="text-xs text-red-600 font-medium uppercase tracking-wide">{cat}</span>
                 <h3 className="text-sm font-semibold text-gray-900 mt-1 line-clamp-2">{title}</h3>

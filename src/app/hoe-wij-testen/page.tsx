@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function HoeWijTestenPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-4">Hoe wij testen</h1>
+      <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Hoe wij testen</h1>
       <p className="text-gray-600 mb-8">
         Eerlijkheid over onze methode is minstens zo belangrijk als de reviews zelf.
         Hier leggen we precies uit hoe we tot onze beoordelingen komen.
@@ -51,7 +51,7 @@ export default function HoeWijTestenPage() {
               ['Voeding', 'Smakelijkheid, verteerbaarheid, koolhydraatsamenstelling, prijs per eenheid'],
               ['Trainers', 'Nauwkeurigheid vermogensmeting, geluid, app-integratie, rijgevoel'],
             ].map(([cat, crit]) => (
-              <div key={cat} className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+              <div key={cat} className="bg-gray-50 rounded-lg p-4 ">
                 <span className="font-semibold text-gray-900">{cat}: </span>
                 <span className="text-gray-600 text-sm">{crit}</span>
               </div>

@@ -1,20 +1,28 @@
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CATEGORIES } from '@/lib/categories'
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  // Escape sluit het menu
+  useEffect(() => {
+    if (!open) return
+    const sluit = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', sluit)
+    return () => window.removeEventListener('keydown', sluit)
+  }, [open])
+
   const navItems = Object.entries(CATEGORIES).map(([slug, { label }]) => ({
     href: `/categorie/${slug}/`,
     label,
   }))
 
   return (
-    <header className="bg-white border-b-2 border-gray-200 sticky top-0 z-50 shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+    <header className="balk sticky top-0 z-50">
+      <div className="max-w-6xl mx-auto px-4 h-[52px] flex items-center justify-between">
 
-        <Link href="/" className="font-display font-black text-xl tracking-tight text-gray-900 no-underline hover:no-underline">
+        <Link href="/" className="merk font-black text-xl text-gray-900 no-underline hover:no-underline">
           fiets<span className="text-brand-red">voeter</span>.nl
         </Link>
 
@@ -23,7 +31,7 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              className="text-xs font-medium uppercase tracking-wide text-gray-600 px-3 py-1 rounded hover:text-gray-900 transition-colors no-underline"
+              className="text-[13px] text-gray-800 px-3 py-1 rounded hover:text-brand-red transition-colors no-underline hover:no-underline"
             >
               {label}
             </Link>
@@ -32,7 +40,7 @@ export function Header() {
 
         <Link
           href="/blog/"
-          className="hidden md:block text-xs font-semibold uppercase tracking-wide bg-brand-red text-white px-4 py-2 rounded no-underline whitespace-nowrap hover:bg-brand-red-dark hover:text-white"
+          className="druk hidden md:block text-[13px] font-medium bg-brand-red text-white px-4 py-1.5 rounded-full hover:no-underline no-underline whitespace-nowrap hover:bg-brand-red-dark hover:text-white"
         >
           Alle reviews
         </Link>
@@ -53,14 +61,14 @@ export function Header() {
         </button>
       </div>
 
-      {open && (
-        <div id="mobiel-menu" className="md:hidden border-t border-gray-200 bg-white px-4 py-3 flex flex-col gap-2">
+      <div id="mobiel-menu" className="menu md:hidden" data-open={open}>
+        <div className="px-4 flex flex-col">
           {navItems.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               onClick={() => setOpen(false)}
-              className="text-sm font-medium text-gray-700 py-3 border-b border-gray-100 no-underline hover:text-brand-red"
+              className="text-2xl font-semibold tracking-tight text-gray-800 py-2.5 no-underline hover:text-brand-red"
             >
               {label}
             </Link>
@@ -68,12 +76,12 @@ export function Header() {
           <Link
             href="/blog/"
             onClick={() => setOpen(false)}
-            className="mt-2 text-center text-sm font-semibold bg-brand-red text-white py-3 rounded no-underline hover:text-white"
+            className="druk mt-4 mb-6 text-center font-medium bg-brand-red text-white py-3 rounded-full no-underline hover:text-white"
           >
             Alle reviews
           </Link>
         </div>
-      )}
+      </div>
     </header>
   )
 }

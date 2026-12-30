@@ -9,7 +9,7 @@ const EVENT = 'cookie-instellingen'
 export function CookieInstellingen() {
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(EVENT))}
-      className="text-sm text-gray-300 hover:text-white transition-colors">
+      className="text-xs text-gray-600 hover:text-gray-900 transition-colors">
       Cookie-instellingen
     </button>
   )
@@ -45,7 +45,7 @@ export default function CookieConsent({ gaId }: { gaId: string }) {
     setKeuze(waarde)
   }
 
-  const knop = 'flex-1 rounded-lg border border-gray-900 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100'
+  const knop = 'flex-1 druk rounded-full bg-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100'
   return (
     <>
       {keuze === 'ja' && (
@@ -58,7 +58,7 @@ export default function CookieConsent({ gaId }: { gaId: string }) {
       )}
       {open && (
         <div role="dialog" aria-label="Cookiekeuze"
-          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-xl border border-gray-200 bg-white p-4 shadow-lg">
+          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-3xl bg-white p-5 shadow-lg">
           <p className="mb-3 text-sm text-gray-700">
             Mogen we met Google Analytics meten hoe de site wordt gebruikt?{' '}
             <Link href="/privacybeleid/" className="text-red-600 underline">Privacybeleid</Link>

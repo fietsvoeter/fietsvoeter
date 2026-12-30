@@ -32,32 +32,32 @@ export function BlogCard({ post }: BlogCardProps) {
 
   return (
     <Link href={`/blog/${slug}/`} className="group block hover:no-underline">
-      <article className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-200">
+      <article className="kaart h-full">
         {featuredImage && (
           <div className="relative w-full aspect-[1200/630] overflow-hidden">
             <Image
               src={featuredImage}
               alt={imageAlt || title}
               fill
-              className="object-cover transition-transform duration-200 group-hover:scale-105"
+              className="object-cover"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               loading="lazy"
             />
           </div>
         )}
-        <div className="p-4">
+        <div className="p-6">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-brand-red">
+            <span className="text-xs font-semibold text-brand-red">
               {CATEGORIES[category as keyof typeof CATEGORIES]?.label ?? category}
             </span>
             {rating && (
               <span className="text-xs text-gray-600">{String(rating).replace('.', ',')}/10</span>
             )}
           </div>
-          <h2 className="font-bold text-gray-900 text-lg leading-snug mt-0 mb-2 group-hover:text-brand-red transition-colors">
+          <h2 className="font-bold text-gray-900 text-xl leading-tight tracking-tight mt-0 mb-2">
             {title}
           </h2>
-          <p className="text-gray-600 text-sm line-clamp-2">{excerpt}</p>
+          <p className="text-gray-500 text-[15px] line-clamp-2">{excerpt}</p>
           {date && (
             <p className="text-xs text-gray-500 mt-3">{new Date(date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
           )}

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function OverOnsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-4">Over Fietsvoeter.nl</h1>
+      <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Over Fietsvoeter.nl</h1>
 
       <p className="text-gray-700 text-lg mb-6">
         Fietsvoeter.nl is begonnen met een simpele frustratie: de meeste fietsreviews online zijn
@@ -31,7 +31,7 @@ export default function OverOnsPage() {
       <h2 className="text-2xl font-bold text-gray-900 mb-6">Wie test er?</h2>
 
       <div className="max-w-xl mb-10">
-        <div className="bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
+        <div className="bg-gray-50 rounded-3xl overflow-hidden ">
           <div className="aspect-[4/3] relative overflow-hidden">
             <Image
               src="/images/auteurs/olav-van-der-wal-breed.webp"
@@ -52,7 +52,7 @@ export default function OverOnsPage() {
             </p>
             <Link
               href="/auteur/olav-van-der-wal/"
-              className="inline-block bg-red-600 text-white text-sm font-medium px-4 py-2 rounded whitespace-nowrap hover:bg-red-700 hover:text-white transition-colors"
+              className="inline-block bg-red-600 text-white text-sm font-medium px-5 py-2.5 rounded-full whitespace-nowrap hover:bg-red-700 hover:text-white transition-colors"
             >
               Bekijk profiel & artikelen
             </Link>

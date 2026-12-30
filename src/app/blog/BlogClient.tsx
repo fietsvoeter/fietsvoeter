@@ -76,11 +76,11 @@ export default function BlogClient({ posts }: { posts: any[] }) {
   }, [posts])
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="bg-gray-50"><div className="max-w-6xl mx-auto px-4 py-12">
 
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 mb-1">
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
           Alle fietsreviews &amp; koopgidsen
         </h1>
         <p className="text-gray-500 text-sm">
@@ -101,7 +101,7 @@ export default function BlogClient({ posts }: { posts: any[] }) {
             value={zoekterm}
             onChange={handleZoek}
             placeholder="Zoek op onderwerp — bijv. tubeless, gravel, e-bike accu..."
-            className="w-full pl-12 pr-10 py-3 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-sm bg-white shadow-sm"
+            className="w-full pl-12 pr-10 py-3 border-0 rounded-full text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-base bg-white"
           />
           {zoekterm && (
             <button
@@ -126,8 +126,8 @@ export default function BlogClient({ posts }: { posts: any[] }) {
       <div className="flex flex-wrap gap-2 mb-7">
         <button
           onClick={() => handleCategorie('alle')}
-          className={`px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-            actieveCategorie === 'alle' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          className={`px-4 py-2.5 druk rounded-full text-sm whitespace-nowrap ${
+            actieveCategorie === 'alle' ? 'bg-gray-900 text-white' : 'bg-white text-gray-800 hover:bg-gray-200'
           }`}
         >
           Alle ({posts.length})
@@ -136,8 +136,8 @@ export default function BlogClient({ posts }: { posts: any[] }) {
           <button
             key={cat}
             onClick={() => handleCategorie(cat)}
-            className={`px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-              actieveCategorie === cat ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+            className={`px-4 py-2.5 druk rounded-full text-sm whitespace-nowrap ${
+              actieveCategorie === cat ? 'bg-gray-900 text-white' : 'bg-white text-gray-800 hover:bg-gray-200'
             }`}
           >
             {label} ({catTelling[cat] || 0})
@@ -175,18 +175,19 @@ export default function BlogClient({ posts }: { posts: any[] }) {
 
           return (
             <Link key={slug} href={`/blog/${slug}/`}
-              className="group block bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-gray-200 hover:shadow-md transition-shadow duration-200"
+              className="group block hover:no-underline"
             >
+              <div className="kaart h-full">
               {img && (
                 <div className="aspect-[1200/630] overflow-hidden bg-gray-50">
                   <Image src={img} alt={title} width={1200} height={630}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover"
                   />
                 </div>
               )}
-              <div className="p-4">
+              <div className="p-6">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="text-xs font-medium text-red-600 uppercase tracking-wide">
+                  <span className="text-xs font-semibold text-red-600">
                     {CATEGORIE_LABELS[cat] || cat}
                   </span>
                   {rating && (
@@ -201,6 +202,7 @@ export default function BlogClient({ posts }: { posts: any[] }) {
                 {excerpt && (
                   <p className="text-gray-600 text-sm mt-1.5 line-clamp-2">{excerpt}</p>
                 )}
+              </div>
               </div>
             </Link>
           )
@@ -238,6 +240,6 @@ export default function BlogClient({ posts }: { posts: any[] }) {
         </div>
       )}
 
-    </div>
+    </div></div>
   )
 }
