@@ -68,6 +68,7 @@ const nextConfig = {
       // Wielrenschoenen = fietsschoenen (zelfde product, andere naam)
       { source: "/blog/beste-wielrenschoenen/", destination: "/blog/beste-fietsschoenen-heren/", permanent: true },
       { source: "/blog/beste-wielrenschoenen-heren/", destination: "/blog/beste-fietsschoenen-heren/", permanent: true },
+      { source: "/blog/e-bike-accu-levensduur-verlengen/", destination: "/blog/e-bike-accu-onderhoud/", permanent: true },
       { source: "/blog/beste-wielrenschoenen-dames/", destination: "/blog/beste-fietsschoenen-dames/", permanent: true },
       // Gravelschoenen (samengevoegd december 2026)
       { source: "/blog/beste-gravel-schoenen-mannen/", destination: "/blog/beste-gravel-schoenen/", permanent: true },
