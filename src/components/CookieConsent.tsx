@@ -9,7 +9,7 @@ const EVENT = 'cookie-instellingen'
 export function CookieInstellingen() {
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(EVENT))}
-      className="text-sm text-gray-500 hover:text-white transition-colors">
+      className="text-sm text-gray-300 hover:text-white transition-colors">
       Cookie-instellingen
     </button>
   )

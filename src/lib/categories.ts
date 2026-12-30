@@ -60,7 +60,7 @@ export const CATEGORIES: Record<Category, CategoryData> = {
   },
   training: {
     label: 'Training',
-    color: '#E67E22',
+    color: '#B35A00',
     description: 'Wielrennen training: schema, methoden en herstel',
     metaDesc: 'Wielrennen trainingsschemas, intervaltraining en hersteltips. Van beginner tot gevorderd, inclusief periodisering en voorbereiding.',
     intro: 'Trainen voor wielrennen is meer dan veel kilometers maken. Structuur, herstel en de juiste intensiteitsverdeling bepalen of je vooruitgaat of op een plateau blijft. In deze categorie vind je trainingsschemas voor alle niveaus, uitleg over trainingsmethoden (intervals, zone 2, periodisering) en gidsen over herstel en blessurepreventie. Nieuw met gestructureerd trainen? Begin bij het beginners trainingsschema.',
@@ -78,7 +78,7 @@ export const CATEGORIES: Record<Category, CategoryData> = {
   },
   voeding: {
     label: 'Voeding',
-    color: '#27AE60',
+    color: '#1B7F43',
     description: 'Sportvoeding voor wielrenners: wat, wanneer en hoeveel',
     metaDesc: 'Sportvoeding voor wielrenners: praktische gidsen over ritvoeding, herstelvoeding en supplementen. Wetenschappelijk onderbouwd.',
     intro: 'Voeding is de meest onderschatte prestatievariabele in wielrennen. Wat je eet voor, tijdens en na een rit bepaalt hoe lang je vol kunt houden en hoe snel je herstelt. In deze categorie vind je praktische gidsen over voeding voor elke ritlengte, uitleg over supplementen die werken en adviezen over hydratatie. Begin bij de sportvoeding pillar voor een compleet overzicht.',

@@ -1,11 +1,12 @@
+import { paginaOpenGraph } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { SITE_NAME } from '@/lib/mdx'
 
 export const metadata: Metadata = {
+  ...paginaOpenGraph('Over Ons', 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav van der Wal, eigenaar en tester.', '/over-ons/'),
   alternates: { canonical: 'https://www.fietsvoeter.nl/over-ons/' },
-  title: `Over Ons — ${SITE_NAME}`,
+  title: 'Over Ons',
   description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav van der Wal, eigenaar en tester.',
 }
 
@@ -41,7 +42,7 @@ export default function OverOnsPage() {
             />
           </div>
           <div className="p-5">
-            <h3 className="text-xl font-bold text-gray-900 mb-1">Olav van der Wal</h3>
+            <h3 className="text-xl font-bold text-gray-900 mt-0 mb-1">Olav van der Wal</h3>
             <p className="text-red-600 text-sm font-medium mb-3">Eigenaar van Fietsvoeter</p>
             <p className="text-gray-600 text-sm mb-4">
               Olav van der Wal is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.
@@ -51,9 +52,9 @@ export default function OverOnsPage() {
             </p>
             <Link
               href="/auteur/olav-van-der-wal/"
-              className="inline-block bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
+              className="inline-block bg-red-600 text-white text-sm font-medium px-4 py-2 rounded whitespace-nowrap hover:bg-red-700 hover:text-white transition-colors"
             >
-              Bekijk profiel & artikelen →
+              Bekijk profiel & artikelen
             </Link>
           </div>
         </div>
@@ -68,7 +69,7 @@ export default function OverOnsPage() {
           welke basis we de beoordeling geven.
         </p>
         <Link href="/hoe-wij-testen/" className="text-red-600 font-medium hover:underline">
-          Lees onze volledige testmethodologie →
+          Lees onze volledige testmethodologie
         </Link>
       </div>
     </div>

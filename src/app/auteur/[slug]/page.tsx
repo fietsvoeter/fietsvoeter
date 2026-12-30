@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getAllPosts, SITE_NAME } from '@/lib/mdx'
+import { getAllPosts } from '@/lib/mdx'
+import { paginaOpenGraph } from '@/lib/seo'
 
 const AUTEURS: Record<string, {
   naam: string
@@ -37,8 +38,9 @@ export async function generateMetadata(
   const auteur = AUTEURS[slug]
   if (!auteur) return {}
   return {
-    title: `${auteur.naam} — ${auteur.titel} | ${SITE_NAME}`,
+    title: `${auteur.naam} — ${auteur.titel}`,
     description: `${auteur.naam} is eigenaar van Fietsvoeter.nl en test fietsen en fietsuitrusting.`,
+    ...paginaOpenGraph(`${auteur.naam} — ${auteur.titel}`, `${auteur.naam} is eigenaar van Fietsvoeter.nl en test fietsen en fietsuitrusting.`, `/auteur/${slug}/`),
     alternates: { canonical: `https://www.fietsvoeter.nl/auteur/${slug}/` },
   }
 }

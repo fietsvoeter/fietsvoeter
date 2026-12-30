@@ -13,11 +13,7 @@ export function Score({ score, label, value }: ScoreProps) {
   const safe = isNaN(num) ? 0 : num
   const pct = Math.round((safe / 10) * 100)
 
-  const color =
-    safe >= 9.0 ? '#16a34a' :
-    safe >= 8.0 ? '#2563eb' :
-    safe >= 7.0 ? '#d97706' :
-                  '#dc2626'
+  const color = '#111827'
 
   return (
     <div
@@ -29,7 +25,6 @@ export function Score({ score, label, value }: ScoreProps) {
         margin: '12px 0',
         background: '#f8fafc',
         border: '1px solid #e2e8f0',
-        borderLeft: `4px solid ${color}`,
         borderRadius: '6px',
         fontFamily: 'inherit',
       }}
@@ -49,9 +44,9 @@ export function Score({ score, label, value }: ScoreProps) {
         }}
       >
         <span style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1 }}>
-          {safe.toFixed(1)}
+          {safe.toFixed(1).replace('.', ',')}
         </span>
-        <span style={{ fontSize: '9px', opacity: 0.85, lineHeight: 1 }}>/10</span>
+        <span style={{ fontSize: '12px', lineHeight: 1 }}>/10</span>
       </div>
 
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -62,9 +57,7 @@ export function Score({ score, label, value }: ScoreProps) {
               fontWeight: 600,
               color: '#1e293b',
               marginBottom: '6px',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
+              lineHeight: 1.35,
             }}
           >
             {label}
@@ -82,7 +75,7 @@ export function Score({ score, label, value }: ScoreProps) {
             style={{
               height: '100%',
               width: `${pct}%`,
-              background: color,
+              background: '#E2001A',
               borderRadius: '3px',
             }}
           />

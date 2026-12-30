@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { TableOfContents } from '@/components/TableOfContents'
 import { BandendruKCalculator } from '@/components/BandendruKCalculator'
 import { inlineMd } from './inlineMd'
+import { kopId } from '@/lib/koppen'
 
 const PARTNER_ID = '1361557'
 const YEAR = new Date().getFullYear()
@@ -37,7 +38,7 @@ export function BolTekst({ search, children }: { search: string; children: strin
 export function Disclaimer() {
   return (
     <div className="disclaimer">
-      <strong>✓ Transparantie:</strong> Wij testen producten onafhankelijk.
+      <strong>Transparantie:</strong> Wij testen producten onafhankelijk.
       Via bol.com-links ontvangen wij commissie — zonder extra kosten voor jou.{' '}
       <Link href="/affiliate-disclosure/" className="text-brand-red">Meer info</Link>.
     </div>
@@ -45,11 +46,11 @@ export function Disclaimer() {
 }
 
 export function UpdateBadge({ date, changes }: { date: string; changes: string }) {
-  return <div className="update-badge"><strong>🔄 Bijgewerkt {date}:</strong> {changes}</div>
+  return <div className="update-badge"><strong>Bijgewerkt {date}:</strong> {changes}</div>
 }
 
 export function GeoBlock({ region, text }: { region: string; text: string }) {
-  return <div className="geo-block"><strong>📍 In {region}?</strong> {inlineMd(text)}</div>
+  return <div className="geo-block"><strong>{region.charAt(0).toUpperCase() + region.slice(1)}:</strong> {inlineMd(text)}</div>
 }
 
 export function ExpertQuote({ quote, name, role }: { quote: string; name: string; role: string }) {
@@ -60,20 +61,20 @@ export function ExpertQuote({ quote, name, role }: { quote: string; name: string
   }
   return (
     <blockquote className="expert-quote">
-      <p>"{inlineMd(quote)}"</p>
+      <p>“{inlineMd(quote)}”</p>
       <footer>{parseLink(name)} — {role}</footer>
     </blockquote>
   )
 }
 
-export function FAQ({ items }: { items?: { question: string; answer: string }[] }) {
+export function FAQ({ items }: { items?: { question?: string; answer?: string; q?: string; a?: string }[] }) {
   if (!items || !Array.isArray(items)) return null
   return (
     <div className="my-8">
-      <h2>Veelgestelde vragen</h2>
-      {items.map((item, i) => (
+      <h2 id="veelgestelde-vragen">Veelgestelde vragen</h2>
+      {items.map(({ question, answer, q, a }) => ({ question: question ?? q ?? '', answer: answer ?? a ?? '' })).map((item, i) => (
         <div key={i} className="mb-4">
-          <h3 className="mt-5 mb-2">{item.question}</h3>
+          <h3 id={kopId(item.question)} className="mt-5 mb-2">{item.question}</h3>
           <p className="text-gray-600 leading-relaxed">{inlineMd(item.answer)}</p>
         </div>
       ))}
@@ -90,20 +91,17 @@ export function Score({ score, label, value }: {
   const num = typeof raw === 'string' ? parseFloat(raw) : (raw as number)
   const safe = isNaN(num) ? 0 : num
   const pct = Math.round((safe / 10) * 100)
-  const color =
-    safe >= 9.0 ? '#16a34a' :
-    safe >= 8.0 ? '#2563eb' :
-    safe >= 7.0 ? '#d97706' : '#dc2626'
+  const color = '#111827'
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', margin: '12px 0', background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: `4px solid ${color}`, borderRadius: '6px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', margin: '12px 0', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px' }}>
       <div style={{ flexShrink: 0, width: '52px', height: '52px', borderRadius: '50%', background: color, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
-        <span style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1 }}>{safe.toFixed(1)}</span>
-        <span style={{ fontSize: '9px', opacity: 0.85, lineHeight: 1 }}>/10</span>
+        <span style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1 }}>{safe.toFixed(1).replace('.', ',')}</span>
+        <span style={{ fontSize: '12px', lineHeight: 1 }}>/10</span>
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        {label && <div style={{ fontSize: '14px', fontWeight: 600, color: '#1e293b', marginBottom: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</div>}
+        {label && <div style={{ fontSize: '14px', fontWeight: 600, color: '#1e293b', marginBottom: '6px', lineHeight: 1.35 }}>{label}</div>}
         <div style={{ height: '6px', background: '#e2e8f0', borderRadius: '3px', overflow: 'hidden' }}>
-          <div style={{ height: '100%', width: `${pct}%`, background: color, borderRadius: '3px' }} />
+          <div style={{ height: '100%', width: `${pct}%`, background: '#E2001A', borderRadius: '3px' }} />
         </div>
       </div>
     </div>
@@ -155,7 +153,7 @@ export function PostImage({ src, alt, caption, width = 1200, height = 630 }: {
       <img src={src} alt={alt || ''} width={width} height={height}
         loading="lazy" decoding="async" className="w-full h-auto rounded-md"
         style={{ aspectRatio: `${width}/${height}` }} />
-      {caption && <figcaption className="text-xs text-gray-400 mt-2 italic">{caption}</figcaption>}
+      {caption && <figcaption className="text-xs text-gray-500 mt-2">{caption}</figcaption>}
     </figure>
   )
 }

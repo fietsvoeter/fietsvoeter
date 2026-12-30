@@ -71,12 +71,22 @@ export function schemaFAQ(items: { question: string; answer: string }[]) {
   }
 }
 
+// Deelvoorbeeld voor vaste pagina's: eigen titel en eigen adres in plaats van die van de homepage.
+export function paginaOpenGraph(title: string, description: string, pad: string, afbeelding = '/images/og-default.png') {
+  return {
+    openGraph: {
+      title, description, url: `${SITE_URL}${pad}`, siteName: SITE_NAME, locale: 'nl_NL', type: 'website' as const,
+      images: [{ url: `${SITE_URL}${afbeelding}`, width: 1200, height: 630, alt: title }],
+    },
+  }
+}
+
 export function buildOpenGraph(post: Post) {
   return {
     title: post.metaTitle, description: post.metaDescription,
     url: `${SITE_URL}/blog/${post.slug}/`,
     siteName: SITE_NAME, locale: 'nl_NL', type: 'article',
     publishedTime: post.date, modifiedTime: post.lastmod || post.date,
-    images: post.featuredImage ? [{ url: post.featuredImage, width: 1200, height: 630, alt: post.imageAlt }] : [{ url: `${SITE_URL}/images/og-default.png` }],
+    images: post.featuredImage ? [{ url: post.featuredImage, width: 1200, height: 630, alt: post.imageAlt || post.title }] : [{ url: `${SITE_URL}/images/og-default.png` }],
   }
 }

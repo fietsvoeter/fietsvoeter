@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getPostsByCategory, CATEGORIES, SITE_URL } from '@/lib/mdx'
 import { BlogCard } from '@/components/BlogCard'
-import { schemaBreadcrumb } from '@/lib/seo'
+import { schemaBreadcrumb, paginaOpenGraph } from '@/lib/seo'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${cat.label} Reviews & Koopgidsen`,
     description: cat.metaDesc,
     alternates: { canonical: `${SITE_URL}/categorie/${slug}/` },
+    ...paginaOpenGraph(`${cat.label} Reviews & Koopgidsen`, cat.metaDesc, `/categorie/${slug}/`),
   }
 }
 
@@ -38,8 +39,8 @@ export default async function CategoryPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
       {/* Header banner */}
-      <div className="border-b-4 py-10 px-4" style={{ borderColor: cat.color, background: `${cat.color}10` }}>
-        <div className="max-w-6xl mx-auto">
+      <div className="border-b-4 py-10" style={{ borderColor: cat.color, background: `${cat.color}10` }}>
+        <div className="max-w-6xl mx-auto px-4">
           <nav className="text-xs text-gray-500 mb-4">
             <a href="/" className="hover:underline">Home</a>
             <span className="mx-1">›</span>
@@ -49,7 +50,7 @@ export default async function CategoryPage({ params }: Props) {
             {cat.label}
           </h1>
           <p className="text-gray-600 max-w-2xl text-base leading-relaxed">{inlineMd(cat.intro)}</p>
-          <p className="text-sm text-gray-400 mt-4">
+          <p className="text-sm text-gray-500 mt-4">
             {posts.length} artikel{posts.length !== 1 ? 'en' : ''}
           </p>
         </div>
@@ -62,7 +63,7 @@ export default async function CategoryPage({ params }: Props) {
             {posts.map(post => <BlogCard key={post.slug} post={post} />)}
           </div>
         ) : (
-          <div className="text-center py-20 text-gray-400">
+          <div className="text-center py-20 text-gray-500">
             <p className="text-lg mb-2">Nog geen {cat.label} artikelen.</p>
             <p className="text-sm">Binnenkort beschikbaar — kom snel terug!</p>
           </div>
@@ -76,7 +77,7 @@ export default async function CategoryPage({ params }: Props) {
             <p className="text-sm text-gray-500 max-w-3xl leading-relaxed">{inlineMd(cat.footer)}</p>
             {cat.pillars && cat.pillars.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-3">
-                <span className="text-xs text-gray-400 self-center">Beginnen met:</span>
+                <span className="text-xs text-gray-500 self-center">Beginnen met:</span>
                 {cat.pillars.map((slug: string) => (
                   <a
                     key={slug}

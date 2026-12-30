@@ -83,10 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="nl" className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <head>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://partner.bol.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
@@ -97,7 +93,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="language" content="nl" />
         <meta name="content-language" content="nl-NL" />
         <meta name="DC.language" content="nl" />
-
 
         <script
           type="application/ld+json"

@@ -7,6 +7,8 @@ import { schemaArticle, schemaBreadcrumb, buildOpenGraph } from '@/lib/seo'
 import { linkProducten } from '@/lib/productlinks'
 import { BolBtn, BolTekst, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator } from '@/components/MDXComponents'
 import { TableOfContents } from '@/components/TableOfContents'
+import { kopId, kopTekst, koppenUit } from '@/lib/koppen'
+import { zonderDubbeleKopfoto } from '@/lib/citaten'
 import { BlogCard } from '@/components/BlogCard'
 
 const components = {
@@ -18,7 +20,11 @@ const components = {
       loading="lazy"
       alt={props.alt || ''}
     />
-  ), BolBtn, BolTekst, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator, TableOfContents }
+  ),
+  // Vaste ankers in de HTML, zodat links naar een alinea ook zonder JavaScript werken.
+  h2: ({ children, ...p }: any) => <h2 id={kopId(kopTekst(children))} {...p}>{children}</h2>,
+  h3: ({ children, ...p }: any) => <h3 id={kopId(kopTekst(children))} {...p}>{children}</h3>,
+  BolBtn, BolTekst, Disclaimer, UpdateBadge, GeoBlock, ExpertQuote, FAQ, CompareTable, RelatedLinks, PostImage, Score, BandendruKCalculator, TableOfContents }
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -36,6 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: post.keywords || [],
     alternates: { canonical: `${SITE_URL}/blog/${post.slug}/` },
     openGraph: buildOpenGraph(post),
+    // zonder deze regel toont X bij elk artikel de standaardafbeelding
+    twitter: { card: 'summary_large_image', images: [post.featuredImage || '/images/og-default.png'] },
   }
 }
 
@@ -46,9 +54,11 @@ export default async function BlogPostPage({ params }: Props) {
 
   let mdxContent: React.ReactNode = null
   try {
+    const bron = zonderDubbeleKopfoto(linkProducten(slug, post.content || ''), post.featuredImage)
+    const koppen = koppenUit(bron)
     const { content } = await compileMDX({
-      source: linkProducten(slug, post.content || ''),
-      components,
+      source: bron,
+      components: { ...components, TableOfContents: () => <TableOfContents start={koppen} /> },
       // blockJS uit: anders verdwijnen tabellen, FAQ en Lees-ook-blokken. De inhoud komt alleen uit deze repo.
       options: { parseFrontmatter: false, blockJS: false },
     })
@@ -75,10 +85,10 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="max-w-6xl mx-auto px-4 py-6 lg:py-8">
 
         {/* Breadcrumb */}
-        <nav className="text-xs text-gray-400 py-2 mb-4" aria-label="Breadcrumb">
-          <a href="/" className="text-blue-600 hover:underline">Home</a>
+        <nav className="text-xs text-gray-500 py-2 mb-4" aria-label="Breadcrumb">
+          <a href="/" className="text-gray-700 underline hover:text-brand-red">Home</a>
           <span className="mx-1">›</span>
-          <a href={`/categorie/${post.category}/`} className="text-blue-600 hover:underline">{cat.label}</a>
+          <a href={`/categorie/${post.category}/`} className="text-gray-700 underline hover:text-brand-red">{cat.label}</a>
           <span className="mx-1">›</span>
           <span className="text-gray-500">{post.title}</span>
         </nav>
@@ -94,10 +104,10 @@ export default async function BlogPostPage({ params }: Props) {
                   {cat.label}
                 </span>
                 {post.rating && <Score value={post.rating} />}
-                <span className="text-xs text-gray-400">{post.readingTime}</span>
+                <span className="text-xs text-gray-500">{post.readingTime}</span>
               </div>
               <h1 className="font-display font-black leading-tight mb-2">{post.title}</h1>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-500">
                 Gepubliceerd:{' '}
                 {new Date(post.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}
                 {post.lastmod && post.lastmod !== post.date && (
@@ -150,7 +160,7 @@ export default async function BlogPostPage({ params }: Props) {
                         href={`/blog/${r.slug}/`}
                         className="text-sm text-gray-600 no-underline hover:text-brand-red transition-colors block py-1"
                       >
-                        → {r.title}
+                        {r.title}
                       </a>
                     </li>
                   ))}
@@ -162,7 +172,7 @@ export default async function BlogPostPage({ params }: Props) {
               <h4 className="font-display font-bold text-base mt-0 mb-3">Alle rubrieken</h4>
               <div className="flex flex-wrap gap-2">
                 {Object.entries(CATEGORIES).map(([slug, { label }]) => (
-                  <a key={slug} href={`/categorie/${slug}/`} className="cat-pill text-xs">
+                  <a key={slug} href={`/categorie/${slug}/`} className="cat-pill">
                     {label}
                   </a>
                 ))}

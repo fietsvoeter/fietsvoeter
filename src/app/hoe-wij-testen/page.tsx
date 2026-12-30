@@ -1,10 +1,11 @@
+import { paginaOpenGraph } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE_NAME } from '@/lib/mdx'
 
 export const metadata: Metadata = {
+  ...paginaOpenGraph('Hoe Wij Testen', 'Hoe beoordeelt Fietsvoeter.nl fietsproducten? Onze testmethode, databronnen en beoordelingscriteria uitgelegd.', '/hoe-wij-testen/'),
   alternates: { canonical: 'https://www.fietsvoeter.nl/hoe-wij-testen/' },
-  title: `Hoe Wij Testen — ${SITE_NAME}`,
+  title: 'Hoe Wij Testen',
   description: 'Hoe beoordeelt Fietsvoeter.nl fietsproducten? Onze testmethode, databronnen en beoordelingscriteria uitgelegd.',
 }
 

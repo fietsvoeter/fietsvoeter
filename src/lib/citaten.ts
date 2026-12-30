@@ -21,3 +21,9 @@ export function zonderHerhaaldeCitaten(content: string, slug: string): string {
     return plek && plek !== slug ? '' : blok
   })
 }
+
+// Bij ruim 260 artikelen stond de kopafbeelding nog een keer in de tekst. De tweede keer laten we hem weg.
+export function zonderDubbeleKopfoto(content: string, kopfoto: string): string {
+  if (!kopfoto) return content
+  return content.replace(/<PostImage\b[\s\S]*?\/>/g, blok => blok.includes(`"${kopfoto}"`) ? '' : blok)
+}
