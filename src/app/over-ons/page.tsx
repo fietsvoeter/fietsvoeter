@@ -34,7 +34,7 @@ export default function OverOnsPage() {
         <div className="bg-gray-50 rounded-3xl overflow-hidden ">
           <div className="aspect-[4/3] relative overflow-hidden">
             <Image
-              src="/images/auteurs/olav-breed.webp"
+              src="/images/auteurs/olav-breed-licht.webp"
               alt="Olav op de racefiets op een bergweg"
               fill
               className="object-cover"

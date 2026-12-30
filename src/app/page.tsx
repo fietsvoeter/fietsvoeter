@@ -30,7 +30,7 @@ export default function HomePage() {
           <Link href="/categorie/training/" className="druk bg-gray-200 text-gray-800 font-medium px-7 py-3 rounded-full no-underline whitespace-nowrap hover:bg-gray-100 hover:text-gray-800 hover:no-underline">Trainingstips</Link>
         </div>
         <figure className="m-0">
-          <Image src="/images/auteurs/olav-breed.webp" alt="Olav op de racefiets op een bergweg"
+          <Image src="/images/auteurs/olav-breed-licht.webp" alt="Olav op de racefiets op een bergweg"
             width={1000} height={750} priority sizes="(max-width: 1152px) 100vw, 1120px" className="w-full rounded-[28px] aspect-[4/3] md:aspect-[2/1] object-cover object-[50%_12%]" />
           <figcaption className="text-sm text-gray-500 mt-4">Olav, eigenaar en tester. <Link href="/hoe-wij-testen/" className="text-brand-red underline">Zo testen we</Link></figcaption>
         </figure>

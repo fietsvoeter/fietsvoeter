@@ -26,7 +26,7 @@ const AUTEURS: Record<string, {
       'Olav is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.',
     ],
     fietsen: [],
-    foto: '/images/auteurs/olav.webp',
+    foto: '/images/auteurs/olav-licht.webp',
     fotoAlt: 'Olav op de racefiets op een bergweg',
   },
 }

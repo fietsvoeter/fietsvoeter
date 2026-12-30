@@ -7,12 +7,9 @@ const nextConfig = {
     optimizeCss: true,
   },
 
-  images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [390, 640, 750, 828, 1080, 1200],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 31536000,
-  },
+  // Bronbestanden zijn al klein (mediaan 19 KB). Omzetten door Vercel is daarom
+  // niet nodig en geeft foutcode 402 zodra de maandlimiet op is.
+  images: { unoptimized: true },
 
   async headers() {
     return [
