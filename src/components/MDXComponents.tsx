@@ -21,7 +21,7 @@ export function BolBtn({
 
   return (
     <a href={href} data-bol={label.slice(0, 60)} data-partner={partner} target="_blank" rel="noopener sponsored nofollow" className="bol-btn">
-      <span className="bol-dot">●</span>{label} op bol.com
+      <span className="bol-dot">●</span>{label.replace(/\s*op bol\.com\s*$/i, '')} op bol.com
     </a>
   )
 }
