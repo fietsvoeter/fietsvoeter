@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getAllPosts } from '@/lib/mdx'
-import { paginaOpenGraph } from '@/lib/seo'
+import { paginaOpenGraph, schemaAuteurspagina } from '@/lib/seo'
 
 const AUTEURS: Record<string, {
   naam: string
@@ -16,18 +16,18 @@ const AUTEURS: Record<string, {
   foto: string
   fotoAlt: string
 }> = {
-  'olav-van-der-wal': {
-    naam: 'Olav van der Wal',
+  'olav': {
+    naam: 'Olav',
     voornaam: 'Olav',
     titel: 'Eigenaar van Fietsvoeter',
     ervaring: 'Eigenaar en tester',
     specialisatie: 'Fietsen en fietsuitrusting',
     bio: [
-      'Olav van der Wal is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.',
+      'Olav is eigenaar van Fietsvoeter. De spullen die hij test koopt hij veelal zelf of leent hij van kennissen uit zijn wielergroep.',
     ],
     fietsen: [],
-    foto: '/images/auteurs/olav-van-der-wal.webp',
-    fotoAlt: 'Olav van der Wal op de racefiets op een bergweg',
+    foto: '/images/auteurs/olav.webp',
+    fotoAlt: 'Olav op de racefiets op een bergweg',
   },
 }
 
@@ -60,6 +60,7 @@ export default async function AuteurPage(
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaAuteurspagina(slug, auteur.naam, auteur.foto)) }} />
 
       {/* Hero */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
@@ -123,7 +124,7 @@ export default async function AuteurPage(
               <Link
                 key={slug2}
                 href={`/blog/${slug2}/`}
-                className="block p-4 bg-white  rounded-3xl hover:border-gray-200 hover:shadow-sm transition-all"
+                className="block druk p-5 bg-gray-50 rounded-3xl hover:bg-gray-100 hover:no-underline"
               >
                 <span className="text-xs text-red-600 font-medium uppercase tracking-wide">{cat}</span>
                 <h3 className="text-sm font-semibold text-gray-900 mt-1 line-clamp-2">{title}</h3>

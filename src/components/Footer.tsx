@@ -13,7 +13,7 @@ export function Footer() {
               fiets<span className="text-brand-red">voeter</span>.nl
             </Link>
             <p className="text-sm mt-3 text-gray-500 leading-relaxed">
-              Onafhankelijke fietsreviews voor Nederland. Getest op eigen ritten.
+              Onafhankelijke fietsreviews voor Nederland. Op basis van eigen ritten, specificaties en ervaringen van rijders.
             </p>
           </div>
 

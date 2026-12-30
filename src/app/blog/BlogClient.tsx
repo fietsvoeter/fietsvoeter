@@ -84,7 +84,7 @@ export default function BlogClient({ posts }: { posts: any[] }) {
           Alle fietsreviews &amp; koopgidsen
         </h1>
         <p className="text-gray-500 text-sm">
-          {posts.length} artikelen — onafhankelijk getest op eigen ritten.
+          {posts.length} artikelen op basis van eigen ritten, specificaties en ervaringen van rijders.
         </p>
       </div>
 
