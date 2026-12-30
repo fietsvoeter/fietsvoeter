@@ -6,7 +6,10 @@ import { useState } from 'react'
 const MAX_PSI: Record<number, number> = { 23: 116, 25: 109, 26: 101, 28: 94, 30: 73, 32: 73 }
 const HOOKLESS_MAX = 73
 
-// Silca-gebaseerde bandendruk berekening
+// Startwaarde bij 52% van het totaalgewicht op het achterwiel (verdeling die Silca voor racefietsen gebruikt).
+// Afgesteld zodat 83 kg totaal op 28 mm uitkomt rond 5,3 bar achter. Eigen startwaarde met binnenband, geen formule van een merk.
+const MIN_PSI: Record<number, number> = { 23: 80, 25: 65, 26: 61, 28: 52, 30: 46, 32: 41 }
+
 function berekenDruk(params: {
   gewicht: number
   fietsGewicht: number
@@ -16,38 +19,22 @@ function berekenDruk(params: {
 }) {
   const { gewicht, fietsGewicht, breedte, tubeless, ondergrond } = params
   const totaal = gewicht + fietsGewicht
+  const breedteFactor = Math.pow(breedte / 28, 1.7)
+  const correctie = { glad: 1.04, normaal: 1.0, ruw: 0.93, kasseien: 0.86 }[ondergrond]
 
-  // Gewichtsverdeling: voor 40%, achter 60%
-  const voor = totaal * 0.4
-  const achter = totaal * 0.6
+  let psiVoor = ((1.78 * totaal * 0.48) / breedteFactor) * correctie
+  let psiAchter = ((1.78 * totaal * 0.52) / breedteFactor) * correctie
 
-  // Silca basisformule (empirisch gevalideerd)
-  const baseFactor = 153
-  const breedteFactor = Math.pow(breedte / 25, 1.7)
-
-  let psiVoor = (baseFactor * voor) / (70 * breedteFactor)
-  let psiAchter = (baseFactor * achter) / (70 * breedteFactor)
-
-  // Ondergrondcorrectie
-  const correctie = {
-    glad: 1.04,
-    normaal: 1.0,
-    ruw: 0.93,
-    kasseien: 0.86,
-  }[ondergrond]
-
-  psiVoor *= correctie
-  psiAchter *= correctie
-
-  // Tubeless: 12 psi lager
+  // Tubeless: 5 psi (ongeveer 0,3 bar) lager
   if (tubeless) {
-    psiVoor -= 12
-    psiAchter -= 12
+    psiVoor -= 5
+    psiAchter -= 5
   }
 
-  // Minimum veiligheidsgrens
-  psiVoor = Math.max(psiVoor, tubeless ? 55 : 65)
-  psiAchter = Math.max(psiAchter, tubeless ? 60 : 70)
+  // Ondergrens tegen stootlekken
+  const min = MIN_PSI[breedte] ?? 52
+  psiVoor = Math.max(psiVoor, min)
+  psiAchter = Math.max(psiAchter, min)
 
   // Maximum veiligheidsgrens
   const max = MAX_PSI[breedte] ?? HOOKLESS_MAX
@@ -77,7 +64,7 @@ const ONDERGRONDEN = [
 export function BandendruKCalculator() {
   const [gewicht, setGewicht] = useState(75)
   const [fietsGewicht, setFietsGewicht] = useState(8)
-  const [breedte, setBreedte] = useState(25)
+  const [breedte, setBreedte] = useState(28)
   const [tubeless, setTubeless] = useState(false)
   const [ondergrond, setOndergrond] = useState<'glad' | 'normaal' | 'ruw' | 'kasseien'>('normaal')
   const [berekend, setBerekend] = useState(false)
@@ -96,7 +83,7 @@ export function BandendruKCalculator() {
       {/* Header */}
       <div className="bg-gray-900 px-6 py-5">
         <h3 className="text-white font-bold text-xl mb-1">Bandendruk Calculator</h3>
-        <p className="text-gray-300 text-sm">Bereken je optimale PSI op basis van gewicht, band en ondergrond</p>
+        <p className="text-gray-300 text-sm">Bereken je startdruk in bar op basis van gewicht, band en ondergrond</p>
       </div>
 
       <div className="bg-white p-6">
@@ -162,7 +149,7 @@ export function BandendruKCalculator() {
               <label className="block text-sm font-semibold text-gray-700 mb-2">Systeem</label>
               <div className="flex gap-2">
                 {[
-                  { val: false, label: 'Clincher', sub: 'Met binnenband' },
+                  { val: false, label: 'Binnenband', sub: 'Gewone band' },
                   { val: true, label: 'Tubeless', sub: 'Zonder binnenband' },
                 ].map(opt => (
                   <button
@@ -206,20 +193,20 @@ export function BandendruKCalculator() {
           {/* Rechts: Resultaat */}
           <div className="flex flex-col justify-center">
             <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">Optimale bandendruk</p>
+              <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">Jouw startdruk</p>
 
               {/* Voorwiel */}
               <div className="mb-4">
-                <p className="text-xs text-gray-500 mb-1">Voorwiel (40% gewicht)</p>
+                <p className="text-xs text-gray-500 mb-1">Voorwiel (48% van het gewicht)</p>
                 <div className="flex items-end justify-center gap-2">
                   <span
                     className="text-5xl font-black"
                     style={{ color: drukKleur(resultaat.voor) }}
                   >
-                    {resultaat.voor}
+                    {resultaat.voorBar.toFixed(1).replace('.', ',')}
                   </span>
-                  <span className="text-gray-500 text-lg mb-1">psi</span>
-                  <span className="text-gray-500 text-sm mb-1.5">/ {resultaat.voorBar} bar</span>
+                  <span className="text-gray-500 text-lg mb-1">bar</span>
+                  <span className="text-gray-500 text-sm mb-1.5">/ {resultaat.voor} psi</span>
                 </div>
               </div>
 
@@ -227,16 +214,16 @@ export function BandendruKCalculator() {
 
               {/* Achterwiel */}
               <div className="mb-6">
-                <p className="text-xs text-gray-500 mb-1">Achterwiel (60% gewicht)</p>
+                <p className="text-xs text-gray-500 mb-1">Achterwiel (52% van het gewicht)</p>
                 <div className="flex items-end justify-center gap-2">
                   <span
                     className="text-5xl font-black"
                     style={{ color: drukKleur(resultaat.achter) }}
                   >
-                    {resultaat.achter}
+                    {resultaat.achterBar.toFixed(1).replace('.', ',')}
                   </span>
-                  <span className="text-gray-500 text-lg mb-1">psi</span>
-                  <span className="text-gray-500 text-sm mb-1.5">/ {resultaat.achterBar} bar</span>
+                  <span className="text-gray-500 text-lg mb-1">bar</span>
+                  <span className="text-gray-500 text-sm mb-1.5">/ {resultaat.achter} psi</span>
                 </div>
               </div>
 
@@ -248,7 +235,7 @@ export function BandendruKCalculator() {
                 </div>
                 <div className="flex justify-between">
                   <span>Band:</span>
-                  <span className="font-semibold">{breedte}mm {tubeless ? 'tubeless' : 'clincher'}</span>
+                  <span className="font-semibold">{breedte}mm {tubeless ? 'tubeless' : 'met binnenband'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Ondergrond:</span>
@@ -258,21 +245,21 @@ export function BandendruKCalculator() {
 
               {tubeless && (
                 <p className="text-xs text-green-600 font-medium mt-3">
-                  ✓ Tubeless correctie: −12 psi toegepast
+                  ✓ Tubeless: 0,3 bar lager gerekend
                 </p>
               )}
 
               {resultaat.begrensd && (
                 <p role="status" className="text-sm text-gray-900 font-medium mt-3">
-                  Begrensd op {resultaat.max} psi, het maximum voor {breedte} mm. Kies liever een bredere band.
+                  Begrensd op {(resultaat.max * 0.0689476).toFixed(1).replace('.', ',')} bar, het maximum voor {breedte} mm. Kies liever een bredere band.
                 </p>
               )}
               <p className="text-sm text-gray-700 mt-3">
-                Velg zonder haak (hookless)? Ga nooit boven {HOOKLESS_MAX} psi (5 bar). Het maximum op je band en velg gaat altijd voor.
+                Velg zonder haak (hookless)? Ga nooit boven 5 bar. Het maximum op je band en velg gaat altijd voor.
               </p>
 
               <p className="text-xs text-gray-500 mt-3">
-                Gebaseerd op Silca bandendruk algoritme
+                Dit is een startpunt. Pas aan met stappen van 0,2 bar.
               </p>
             </div>
           </div>
