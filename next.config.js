@@ -67,6 +67,8 @@ const nextConfig = {
       { source: "/blog/beste-wielrenschoenen/", destination: "/blog/beste-fietsschoenen-heren/", permanent: true },
       { source: "/blog/beste-wielrenschoenen-heren/", destination: "/blog/beste-fietsschoenen-heren/", permanent: true },
       { source: "/blog/beste-wielrenschoenen-dames/", destination: "/blog/beste-fietsschoenen-dames/", permanent: true },
+      // Gravelschoenen (samengevoegd december 2026)
+      { source: "/blog/beste-gravel-schoenen-mannen/", destination: "/blog/beste-gravel-schoenen/", permanent: true },
       // Hartslagmeter
       { source: "/blog/beste-hartslagmeter-wielrennen/", destination: "/blog/beste-hartslagmeter/", permanent: true },
       // Sporthorloge
@@ -99,7 +101,7 @@ const nextConfig = {
       { source: "/blog/beste-fietstrainer-2026/", destination: "/blog/beste-fietstrainer/", permanent: true },
       { source: "/blog/beste-gravel-banden-2026/", destination: "/blog/beste-gravel-banden/", permanent: true },
       { source: "/blog/beste-gravel-schoenen-2026/", destination: "/blog/beste-gravel-schoenen/", permanent: true },
-      { source: "/blog/beste-gravel-schoenen-mannen-2026/", destination: "/blog/beste-gravel-schoenen-mannen/", permanent: true },
+      { source: "/blog/beste-gravel-schoenen-mannen-2026/", destination: "/blog/beste-gravel-schoenen/", permanent: true },
       { source: "/blog/beste-hartslagmeter-2026/", destination: "/blog/beste-hartslagmeter/", permanent: true },
       { source: "/blog/beste-mtb-banden-2026/", destination: "/blog/beste-mtb-banden/", permanent: true },
       { source: "/blog/beste-mtb-dames-2026/", destination: "/blog/beste-mtb-dames/", permanent: true },
