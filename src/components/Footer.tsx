@@ -18,7 +18,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-gray-900 mb-4">Rubrieken</h4>
+            <p className="text-xs font-semibold text-gray-900 mt-0 mb-4">Rubrieken</p>
             <ul className="space-y-2">
               {Object.entries(CATEGORIES).map(([slug, { label }]) => (
                 <li key={slug}>
@@ -34,7 +34,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-gray-900 mb-4">Over ons</h4>
+            <p className="text-xs font-semibold text-gray-900 mt-0 mb-4">Over ons</p>
             <ul className="space-y-2">
               <li><Link href="/over-ons/" className="text-xs text-gray-600 hover:text-gray-900 no-underline transition-colors">Wie zijn wij</Link></li>
               <li><Link href="/contact/" className="text-xs text-gray-600 hover:text-gray-900 no-underline transition-colors">Contact</Link></li>
@@ -43,7 +43,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-gray-900 mb-4">Juridisch</h4>
+            <p className="text-xs font-semibold text-gray-900 mt-0 mb-4">Juridisch</p>
             <ul className="space-y-2">
               <li><Link href="/hoe-wij-testen/" className="text-xs text-gray-600 hover:text-gray-900 no-underline transition-colors">Hoe wij testen</Link></li>
               <li><Link href="/privacybeleid/" className="text-xs text-gray-600 hover:text-gray-900 no-underline transition-colors">Privacybeleid</Link></li>

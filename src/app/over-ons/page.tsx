@@ -4,10 +4,10 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 export const metadata: Metadata = {
-  ...paginaOpenGraph('Over Ons', 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav, eigenaar en tester.', '/over-ons/'),
+  ...paginaOpenGraph('Over Ons', 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav, eigenaar en tester. Lees hoe hij fietsen en uitrusting beoordeelt en hoe de site geld verdient.', '/over-ons/'),
   alternates: { canonical: 'https://www.fietsvoeter.nl/over-ons/' },
   title: 'Over Ons',
-  description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav, eigenaar en tester.',
+  description: 'Wie zit er achter Fietsvoeter.nl? Maak kennis met Olav, eigenaar en tester. Lees hoe hij fietsen en uitrusting beoordeelt en hoe de site geld verdient.',
 }
 
 export default function OverOnsPage() {
@@ -67,6 +67,9 @@ export default function OverOnsPage() {
           gebruikersdata uit de community en vergelijkingsdata van gespecialiseerde testbronnen.
           Als we iets zelf niet hebben gereden, zeggen we dat — en dan maken we duidelijk op
           welke basis we de beoordeling geven.
+        </p>
+        <p className="text-gray-700 mb-4">
+          Zo verdienen we geld: koop je iets via een link naar bol.com, dan krijgen wij een kleine commissie. Jij betaalt niets extra.
         </p>
         <Link href="/hoe-wij-testen/" className="text-red-600 font-medium hover:underline">
           Lees onze volledige testmethodologie

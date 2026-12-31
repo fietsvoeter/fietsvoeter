@@ -36,8 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
   if (!post) return {}
+  // Google kapt titels rond 60 tekens af: laat de sitenaam weg als hij er niet bij past
+  const titel = post.metaTitle || post.title
   return {
-    title: post.metaTitle || post.title,
+    title: titel.length > 43 ? { absolute: titel } : titel,
     description: post.metaDescription,
     keywords: post.keywords || [],
     alternates: { canonical: `${SITE_URL}/blog/${post.slug}/` },
@@ -138,7 +140,7 @@ export default async function BlogPostPage({ params }: Props) {
 
             {post.affiliate && post.affiliate.length > 0 && (
               <div className="mt-10 p-6 bg-gray-50 rounded-3xl">
-                <h3 className="text-base font-bold mb-3 mt-0">Besproken producten op bol.com</h3>
+                <p className="text-base font-bold mb-3 mt-0">Besproken producten op bol.com</p>
                 <div className="flex flex-col gap-1">
                   {post.affiliate.map(({ product, bolSearch, label }) => (
                     <BolBtn key={product} search={bolSearch} label={label || product} />
@@ -152,7 +154,7 @@ export default async function BlogPostPage({ params }: Props) {
           <aside className="mt-10 lg:mt-0 space-y-5">
             {related.length > 0 && (
               <div className="bg-gray-50 rounded-3xl p-6">
-                <h4 className="font-display font-bold text-base mt-0 mb-3">Meer {cat.label}</h4>
+                <p className="font-display font-bold text-base text-gray-900 leading-snug mt-0 mb-3">Meer {cat.label}</p>
                 <ul className="space-y-2">
                   {related.map(r => (
                     <li key={r.slug}>
@@ -169,7 +171,7 @@ export default async function BlogPostPage({ params }: Props) {
             )}
 
             <div className="bg-gray-50 rounded-3xl p-6">
-              <h4 className="font-display font-bold text-base mt-0 mb-3">Alle rubrieken</h4>
+              <p className="font-display font-bold text-base text-gray-900 leading-snug mt-0 mb-3">Alle rubrieken</p>
               <div className="flex flex-wrap gap-2">
                 {Object.entries(CATEGORIES).map(([slug, { label }]) => (
                   <a key={slug} href={`/categorie/${slug}/`} className="cat-pill">
