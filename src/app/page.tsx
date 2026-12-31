@@ -23,7 +23,7 @@ export default function HomePage() {
           De eerlijkste{' '}<br/>fietsreviews{' '}<br className="md:hidden"/>van <em className="not-italic text-brand-red">Nederland</em>
         </h1>
         <p className="text-gray-500 text-lg md:text-xl leading-relaxed mb-8 max-w-xl mx-auto">
-          Op basis van eigen ritten, specificaties en ervaringen van rijders. Eerlijk advies voor elk budget, inclusief actuele bol.com prijzen.
+          Op basis van eigen ritten, specificaties en ervaringen van rijders. Eerlijk advies voor elk budget, met bronnen die je zelf kunt nakijken.
         </p>
         <div className="flex gap-3 justify-center flex-wrap mb-12 md:mb-16">
           <Link href="/blog/" className="druk bg-brand-red text-white font-medium px-7 py-3 rounded-full no-underline whitespace-nowrap hover:bg-brand-red-dark hover:text-white hover:no-underline">Alle reviews</Link>

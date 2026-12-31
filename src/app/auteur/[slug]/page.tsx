@@ -39,8 +39,8 @@ export async function generateMetadata(
   if (!auteur) return {}
   return {
     title: `${auteur.naam} — ${auteur.titel}`,
-    description: `${auteur.naam} is eigenaar van Fietsvoeter.nl en test fietsen en fietsuitrusting.`,
-    ...paginaOpenGraph(`${auteur.naam} — ${auteur.titel}`, `${auteur.naam} is eigenaar van Fietsvoeter.nl en test fietsen en fietsuitrusting.`, `/auteur/${slug}/`),
+    description: `${auteur.naam} is eigenaar van Fietsvoeter.nl en schrijft over racefietsen, gravel, MTB en e-bikes. Bekijk zijn reviews en koopgidsen.`,
+    ...paginaOpenGraph(`${auteur.naam} — ${auteur.titel}`, `${auteur.naam} is eigenaar van Fietsvoeter.nl en schrijft over racefietsen, gravel, MTB en e-bikes. Bekijk zijn reviews en koopgidsen.`, `/auteur/${slug}/`),
     alternates: { canonical: `https://www.fietsvoeter.nl/auteur/${slug}/` },
   }
 }
